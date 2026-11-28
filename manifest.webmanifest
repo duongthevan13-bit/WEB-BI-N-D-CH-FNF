@@ -1,0 +1,9 @@
+{
+  "name": "FNF V-Slice Converter",
+  "short_name": "FNF Converter",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#090a13",
+  "theme_color": "#0a0b16",
+  "description": "Psych Engine to FNF V-Slice 0.8.8 browser converter"
+}
