@@ -1,0 +1,18 @@
+const assert=require('node:assert/strict');
+const guard=require('../scripts/archive-guard.js');
+const L=guard.LIMITS;
+assert.equal(guard.assertUploadSize(L.maxUploadBytes),L.maxUploadBytes);
+assert.throws(()=>guard.assertUploadSize(L.maxUploadBytes+1),/500 MB/);
+assert.throws(()=>guard.assertUploadSize(0),/trống/);
+assert.equal(guard.inspectZipEntries([{name:'a',uncompressedSize:10,compressedSize:5}]).fileCount,1);
+assert.throws(()=>guard.inspectZipEntries(Array.from({length:L.maxFiles+1},(_,i)=>({name:String(i),uncompressedSize:0,compressedSize:0}))),/25\.000/);
+assert.throws(()=>guard.inspectZipEntries([{name:'huge',uncompressedSize:L.maxEntryBytes+1,compressedSize:1000}]),/350 MB/);
+assert.throws(()=>guard.inspectZipEntries([{name:'bomb',uncompressedSize:L.ratioCheckFromBytes,compressedSize:1}]),/ZIP bomb/);
+assert.throws(()=>guard.inspectZipEntries([{name:'unknown-compressed-size',uncompressedSize:L.ratioCheckFromBytes,compressedSize:0}]),/ZIP bomb/);
+assert.throws(()=>guard.inspectZipEntries([0,1,2].map(i=>({name:'expanded-'+i,uncompressedSize:330*1024*1024,compressedSize:1024*1024}))),/900 MiB/);
+const data=new Map([['a',{text:'hello'}],['b',{bin:new Uint8Array([1,2,3])}]]);
+assert(guard.estimateOutputBytes(data)>=8);
+assert(guard.assertOutputSize(data)>0);
+const tooBig=new Map([['large',{bin:{byteLength:L.maxOutputBytes+1}}]]);
+assert.throws(()=>guard.assertOutputSize(tooBig),/500 MB/);
+console.log('Archive guard tests passed: upload/output caps, file count, expanded bytes, entry size and compression ratio.');

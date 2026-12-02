@@ -1,0 +1,17 @@
+const fs = require('fs');
+const path = require('path');
+const assert = require('assert');
+const root = path.resolve(__dirname, '..');
+const kb = JSON.parse(fs.readFileSync(path.join(root, 'FNF_KNOWLEDGE_BASE.json'), 'utf8'));
+const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+assert.strictEqual(kb.target, 'FNF V-Slice 0.8.8');
+assert(kb.rules.length >= 20, 'FNF knowledge pack should include at least 20 domain rules');
+assert(kb.online_sources.length >= 8, 'must include official online documentation sources');
+for (const id of ['feet-anchor','scripts','fnfc-is-zip','song-level-registration','song-variations','character-song-binding']) assert(kb.rules.some(x => x.id === id), 'missing rule: '+id);
+assert(html.includes('V6.0.0'));
+assert(html.includes('FNFPackageManager'));
+assert(html.includes('MAX_PACK_BYTES=25*1000*1000'));
+assert(html.includes('FNFConversionKnowledge'));
+assert(html.includes('fetch(src.url'));
+assert(html.includes('Chuyển sang V-Slice 0.8.8'));
+console.log('FNF knowledge tests passed:', kb.rules.length, 'rules,', kb.online_sources.length, 'sources');
