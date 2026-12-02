@@ -1,0 +1,24 @@
+{
+  "schema": "fnf-ai-knowledge-pack/1.0",
+  "id": "asset-validation",
+  "name": "Ảnh, atlas & an toàn",
+  "version": "6.0.0",
+  "target": "FNF V-Slice 0.8.8",
+  "rules": [
+    {
+      "id": "atlas-companions",
+      "area": "Atlas",
+      "rule": "Đối chiếu texture và metadata atlas theo đúng loại Sparrow, Packer, AnimateAtlas hoặc MultiSparrow trước khi đổi asset path."
+    },
+    {
+      "id": "zip-path-safety",
+      "area": "ZIP safety",
+      "rule": "Từ chối đường dẫn tuyệt đối, path traversal và tệp thực thi; không chạy APK, EXE, DLL, SO hoặc script trong mod."
+    },
+    {
+      "id": "asset-preservation-report",
+      "area": "Conversion report",
+      "rule": "Báo cáo rõ tài nguyên đã chuyển, đã giữ nguyên, bị bỏ qua và cần thao tác thủ công; không đánh đồng ZIP xuất thành công với mod chạy hoàn toàn."
+    }
+  ]
+}

@@ -1,0 +1,282 @@
+{
+  "schema": "fnf-ai-knowledge-pack/1.1",
+  "id": "audio-media-assets",
+  "name": "Audio, video & ảnh",
+  "version": "6.0.0",
+  "target": "FNF V-Slice 0.8.8",
+  "scope": "Curated FNF conversion knowledge. Version-sensitive fields are marked and must be checked against the exact V-Slice 0.8.8 build.",
+  "rules": [
+    {
+      "id": "audio-inst-required",
+      "area": "Audio & Media Assets",
+      "rule": "Inst.ogg thường là instrumental mặc định trong song package/FNFC; tệp phải giải mã được và đúng bài/variation.",
+      "keywords": [
+        "Inst.ogg",
+        "instrumental"
+      ],
+      "symptom": "Song chạy nhưng im lặng nền",
+      "check": "Kiểm tra audio file tồn tại, codec/container và duration.",
+      "recommended_action": "Không tạo âm thanh thay thế; báo thiếu asset và không coi song package hoàn chỉnh.",
+      "confidence": "high",
+      "sources": [
+        "https://funkincrew.github.io/funkin-modding-docs/02-custom-songs-and-custom-levels/02-01-creating-a-chart.html",
+        "https://github.com/FunkinCrew/Funkin/blob/main/docs/FNFC-SPEC.md"
+      ]
+    },
+    {
+      "id": "audio-voice-stem-names",
+      "area": "Audio & Media Assets",
+      "rule": "Voice stems có thể tách theo character; tên suffix và metadata audio ID cần thống nhất.",
+      "keywords": [
+        "Voices-bf",
+        "Voices-pico",
+        "voice",
+        "stems"
+      ],
+      "symptom": "Một nhân vật không có voice",
+      "check": "So sánh mọi stem name và character binding.",
+      "recommended_action": "Dùng mapping tường minh; không rename hàng loạt bằng suy đoán.",
+      "confidence": "high",
+      "sources": [
+        "https://funkincrew.github.io/funkin-modding-docs/02-custom-songs-and-custom-levels/02-01-creating-a-chart.html",
+        "https://github.com/FunkinCrew/Funkin/blob/main/docs/FNFC-SPEC.md"
+      ]
+    },
+    {
+      "id": "audio-duration-consistency",
+      "area": "Audio & Media Assets",
+      "rule": "Thời lượng Inst/Voices nên khớp song timeline; lệch duration lớn có thể tạo im lặng hoặc nốt vượt nhạc.",
+      "keywords": [
+        "audio",
+        "duration",
+        "mismatch"
+      ],
+      "symptom": "Track dừng trước khi chart kết thúc",
+      "check": "Đọc duration từng stem và chart max timestamp.",
+      "recommended_action": "Báo cáo chênh lệch; không tự cắt/loop audio nếu không có chỉ định.",
+      "confidence": "high",
+      "sources": [
+        "https://github.com/FunkinCrew/Funkin/blob/main/docs/FNFC-SPEC.md"
+      ]
+    },
+    {
+      "id": "audio-sample-rate",
+      "area": "Audio & Media Assets",
+      "rule": "Sample rate/codec có thể ảnh hưởng thiết bị phát; nếu chuyển codec hãy test cả desktop và Android target.",
+      "keywords": [
+        "OGG",
+        "sample",
+        "rate",
+        "Android",
+        "audio",
+        "codec"
+      ],
+      "symptom": "Không phát audio trên Android",
+      "check": "Kiểm tra codec/container/sample rate và decoder target.",
+      "recommended_action": "Giữ nguồn nếu target hỗ trợ; chuyển mã bằng pipeline âm thanh đã kiểm chứng.",
+      "confidence": "high",
+      "sources": [
+        "https://github.com/FunkinCrew/Funkin/blob/main/docs/FNFC-SPEC.md"
+      ]
+    },
+    {
+      "id": "audio-variation-suffix",
+      "area": "Audio & Media Assets",
+      "rule": "Tên tệp instrumental/vocal của variation cần suffix tương ứng variation ID và không ghi đè bản default.",
+      "keywords": [
+        "Inst-erect",
+        "Voices-erect",
+        "variation",
+        "audio"
+      ],
+      "symptom": "Variation phát instrumental của default",
+      "check": "Kiểm tra tất cả variation ID với audio stem.",
+      "recommended_action": "Tạo unique output path cho từng variation.",
+      "confidence": "high",
+      "sources": [
+        "https://funkincrew.github.io/funkin-modding-docs/02-custom-songs-and-custom-levels/02-05-adding-variations-to-existing-songs.html"
+      ]
+    },
+    {
+      "id": "audio-case-sensitive-path",
+      "area": "Audio & Media Assets",
+      "rule": "Tên file audio và đường dẫn có thể phân biệt hoa thường khi chạy trên Android/Linux; kiểm tra exact path.",
+      "keywords": [
+        "audio",
+        "path",
+        "case",
+        "sensitive",
+        "Android"
+      ],
+      "symptom": "Máy tính nghe được nhưng điện thoại im tiếng",
+      "check": "So sánh metadata ref với ZIP path literal.",
+      "recommended_action": "Chỉnh path hoặc filename đồng bộ theo actual archive case.",
+      "confidence": "high",
+      "sources": [
+        "https://github.com/FunkinCrew/Funkin/blob/main/docs/FNFC-SPEC.md"
+      ]
+    },
+    {
+      "id": "audio-duplicate-stems",
+      "area": "Audio & Media Assets",
+      "rule": "Các stem trùng basename ở thư mục khác nhau không được gom chung mà mất phân biệt.",
+      "keywords": [
+        "duplicate",
+        "stem",
+        "basename",
+        "audio"
+      ],
+      "symptom": "Bài dùng nhầm voice của bài khác",
+      "check": "Lập full relative path + hash cho từng audio.",
+      "recommended_action": "Giữ song-scoped directory; chỉ deduplicate khi hash và semantics giống hệt.",
+      "confidence": "high",
+      "sources": [
+        "https://github.com/FunkinCrew/Funkin/blob/main/docs/FNFC-SPEC.md"
+      ]
+    },
+    {
+      "id": "audio-preview-not-full-track",
+      "area": "Audio & Media Assets",
+      "rule": "Preview start/end là vùng nghe ngắn trong menu, không phải đoạn cắt của toàn bài.",
+      "keywords": [
+        "previewStart",
+        "previewEnd",
+        "preview",
+        "clip"
+      ],
+      "symptom": "Bài trong gameplay bị cắt ngắn",
+      "check": "Kiểm tra audio full file và metadata preview fields tách biệt.",
+      "recommended_action": "Không cắt Inst/Voices để đáp ứng preview menu.",
+      "confidence": "high",
+      "sources": [
+        "https://github.com/FunkinCrew/Funkin/blob/main/docs/FNFC-SPEC.md"
+      ]
+    },
+    {
+      "id": "media-video-not-auto-play",
+      "area": "Audio & Media Assets",
+      "rule": "Chỉ chép MP4/WebM vào gói không tạo trigger hoặc playback logic; video cutscene cần code target và điều kiện mở.",
+      "keywords": [
+        "mp4",
+        "webm",
+        "video",
+        "cutscene"
+      ],
+      "symptom": "Video có trong ZIP nhưng không chạy",
+      "check": "Tìm script/cutscene reference và API target.",
+      "recommended_action": "Giữ video assets, tạo manual task cho player/trigger.",
+      "confidence": "high",
+      "sources": [
+        "https://funkincrew.github.io/funkin-modding-docs/20-using-hscript/20-00-using-hscript.html"
+      ]
+    },
+    {
+      "id": "media-resolution-memory",
+      "area": "Audio & Media Assets",
+      "rule": "Ảnh/video rất lớn có thể gây tải bộ nhớ trên Android; đo decoded dimensions, không chỉ file size.",
+      "keywords": [
+        "large",
+        "png",
+        "texture",
+        "memory",
+        "Android"
+      ],
+      "symptom": "Out of memory hoặc FPS drop",
+      "check": "Tính pixel dimensions và texture memory ước lượng.",
+      "recommended_action": "Cảnh báo texture vượt mục tiêu thiết bị; tối ưu ảnh chỉ khi giữ được alpha/frame layout.",
+      "confidence": "high",
+      "sources": [
+        "https://funkincrew.github.io/funkin-modding-docs/04-custom-stages/04-01-creating-a-stage.html"
+      ]
+    },
+    {
+      "id": "media-atlas-png-xml-pair",
+      "area": "Audio & Media Assets",
+      "rule": "Sparrow atlas cần texture và XML frame data tương ứng; một file thiếu làm cả animation không nạp.",
+      "keywords": [
+        "Sparrow",
+        "PNG",
+        "XML",
+        "pair"
+      ],
+      "symptom": "Nhân vật mất frame hoặc lỗi parse",
+      "check": "Kiểm tra base name và path của PNG/XML.",
+      "recommended_action": "Copy cả bộ; giữ exact filename case.",
+      "confidence": "high",
+      "sources": [
+        "https://github.com/FunkinCrew/Funkin/blob/main/source/funkin/data/character/CharacterData.hx"
+      ]
+    },
+    {
+      "id": "media-packer-png-txt-pair",
+      "area": "Audio & Media Assets",
+      "rule": "Packer atlas cần texture và TXT data phù hợp; không đổi TXT thành XML hoặc ngược lại.",
+      "keywords": [
+        "Packer",
+        "PNG",
+        "TXT",
+        "atlas"
+      ],
+      "symptom": "Frame mapping rỗng",
+      "check": "Kiểm tra renderType và companion TXT.",
+      "recommended_action": "Dùng parser packer riêng và validate rects.",
+      "confidence": "high",
+      "sources": [
+        "https://github.com/FunkinCrew/Funkin/blob/main/source/funkin/data/character/CharacterData.hx"
+      ]
+    },
+    {
+      "id": "media-animateatlas-json",
+      "area": "Audio & Media Assets",
+      "rule": "AnimateAtlas dùng định dạng metadata/JSON khác Sparrow/Packer; cần nhận diện symbol names và frame data.",
+      "keywords": [
+        "AnimateAtlas",
+        "JSON",
+        "symbols"
+      ],
+      "symptom": "Animation không tìm được prefix XML",
+      "check": "Kiểm tra type và companion JSON metadata.",
+      "recommended_action": "Giữ schema AnimateAtlas, chỉ chuyển bằng parser tương thích.",
+      "confidence": "high",
+      "sources": [
+        "https://github.com/FunkinCrew/Funkin/blob/main/source/funkin/data/character/CharacterData.hx"
+      ]
+    },
+    {
+      "id": "media-transparency-alpha",
+      "area": "Audio & Media Assets",
+      "rule": "PNG alpha, premultiplied alpha và trim frames có thể làm hình hiển thị khác; không flatten nền nếu cần transparency.",
+      "keywords": [
+        "PNG",
+        "alpha",
+        "transparency",
+        "trim"
+      ],
+      "symptom": "Viền đen hoặc sprite mất trong suốt",
+      "check": "Kiểm tra alpha channel và render pipeline.",
+      "recommended_action": "Giữ RGBA khi cần; không flatten bằng ảnh nền mặc định.",
+      "confidence": "high",
+      "sources": [
+        "https://github.com/FunkinCrew/Funkin/blob/main/source/funkin/data/character/CharacterData.hx"
+      ]
+    },
+    {
+      "id": "media-audio-visual-sync",
+      "area": "Audio & Media Assets",
+      "rule": "Video/cutscene/audio sync cần giữ start offsets và callback timing; cắt video riêng có thể làm lệch nhạc.",
+      "keywords": [
+        "video",
+        "audio",
+        "sync",
+        "timing"
+      ],
+      "symptom": "Cutscene không khớp nhạc",
+      "check": "Đối chiếu video start, audio offset và event timestamp.",
+      "recommended_action": "Ghi sync plan, không sửa offset nếu chưa đo thực tế.",
+      "confidence": "high",
+      "sources": [
+        "https://funkincrew.github.io/funkin-modding-docs/20-using-hscript/20-00-using-hscript.html"
+      ]
+    }
+  ]
+}

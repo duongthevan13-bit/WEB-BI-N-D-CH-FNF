@@ -1,0 +1,313 @@
+{
+  "schema": "fnf-ai-knowledge-pack/1.1",
+  "id": "archive-safety-diagnostics",
+  "name": "ZIP, cấu trúc & an toàn",
+  "version": "6.0.0",
+  "target": "FNF V-Slice 0.8.8",
+  "scope": "Curated FNF conversion knowledge. Version-sensitive fields are marked and must be checked against the exact V-Slice 0.8.8 build.",
+  "rules": [
+    {
+      "id": "zip-root-discovery",
+      "area": "ZIP Structure & Safety",
+      "rule": "Mod ZIP có thể chứa một thư mục gốc bao quanh mod; phải phát hiện root bằng dấu hiệu đặc trưng chứ không cố định độ sâu.",
+      "keywords": [
+        "zip",
+        "nested",
+        "root",
+        "mod",
+        "folder"
+      ],
+      "symptom": "Không tìm thấy songs/data khi giải nén",
+      "check": "Tìm manifest, data, mods, assets và chart folder.",
+      "recommended_action": "Chọn một root duy nhất có nhiều dấu hiệu nhất; ghi confidence và bỏ qua wrapper cấp ngoài.",
+      "confidence": "high",
+      "sources": [
+        "https://github.com/FunkinCrew/Funkin/blob/main/docs/FNFC-SPEC.md"
+      ]
+    },
+    {
+      "id": "zip-duplicate-entry",
+      "area": "ZIP Structure & Safety",
+      "rule": "ZIP có thể chứa entry trùng tên; đọc theo thứ tự archive có thể dẫn tới kết quả không xác định.",
+      "keywords": [
+        "zip",
+        "duplicate",
+        "filenames",
+        "entries"
+      ],
+      "symptom": "Tệp JSON bị phiên bản khác đè",
+      "check": "Kiểm tra duplicate exact path trong central directory.",
+      "recommended_action": "Chặn hoặc yêu cầu chọn entry; không ghi đè im lặng.",
+      "confidence": "high",
+      "sources": [
+        "https://github.com/FunkinCrew/Funkin/blob/main/docs/FNFC-SPEC.md"
+      ]
+    },
+    {
+      "id": "zip-path-traversal",
+      "area": "ZIP Structure & Safety",
+      "rule": "Path chứa ../, absolute path, drive prefix hoặc backslash traversal phải bị chặn trước khi ghi file.",
+      "keywords": [
+        "zip",
+        "slip",
+        "path",
+        "traversal",
+        "../"
+      ],
+      "symptom": "Tệp thoát khỏi thư mục output",
+      "check": "Chuẩn hóa path và kiểm tra resolved path vẫn nằm trong output root.",
+      "recommended_action": "Reject entry nguy hiểm và ghi report; không cố sửa silently.",
+      "confidence": "high",
+      "sources": [
+        "https://github.com/FunkinCrew/Funkin/blob/main/docs/FNFC-SPEC.md"
+      ]
+    },
+    {
+      "id": "zip-symlink-entry",
+      "area": "ZIP Structure & Safety",
+      "rule": "Symlink trong archive có thể trỏ ra ngoài root; không materialize link tùy tiện trên thiết bị.",
+      "keywords": [
+        "zip",
+        "symbolic",
+        "link",
+        "symlink"
+      ],
+      "symptom": "Entry trỏ file ngoài mod",
+      "check": "Kiểm tra external attributes và unix mode.",
+      "recommended_action": "Bỏ qua/reject symlink trong converter web.",
+      "confidence": "high",
+      "sources": [
+        "https://github.com/FunkinCrew/Funkin/blob/main/docs/FNFC-SPEC.md"
+      ]
+    },
+    {
+      "id": "zip-bomb-limits",
+      "area": "ZIP Structure & Safety",
+      "rule": "Archive có compression ratio hoặc expanded size bất thường có thể làm đầy RAM/storage; đặt giới hạn số file và dung lượng giải nén.",
+      "keywords": [
+        "zip",
+        "bomb",
+        "compression",
+        "ratio",
+        "memory"
+      ],
+      "symptom": "Trình duyệt treo khi phân tích",
+      "check": "Đọc compressed/uncompressed size và số entry trước inflate.",
+      "recommended_action": "Đặt max expanded bytes/entry/ratio; dừng sớm và cảnh báo.",
+      "confidence": "high",
+      "sources": [
+        "https://github.com/FunkinCrew/Funkin/blob/main/docs/FNFC-SPEC.md"
+      ]
+    },
+    {
+      "id": "zip-file-count-limit",
+      "area": "ZIP Structure & Safety",
+      "rule": "Quá nhiều file nhỏ có thể làm chậm browser ZIP parser dù tổng byte thấp.",
+      "keywords": [
+        "many",
+        "files",
+        "zip",
+        "entry",
+        "count"
+      ],
+      "symptom": "Điện thoại lag hoặc hết RAM",
+      "check": "Đếm entry trước khi parse sâu.",
+      "recommended_action": "Áp limit có thể cấu hình; công khai giới hạn và dừng an toàn.",
+      "confidence": "high",
+      "sources": [
+        "https://github.com/FunkinCrew/Funkin/blob/main/docs/FNFC-SPEC.md"
+      ]
+    },
+    {
+      "id": "zip-untrusted-executable",
+      "area": "ZIP Structure & Safety",
+      "rule": "Không thực thi APK/EXE/DLL/SO/SH/JS/Lua/HScript từ mod archive trong converter.",
+      "keywords": [
+        "apk",
+        "exe",
+        "dll",
+        "so",
+        "script",
+        "execution"
+      ],
+      "symptom": "Mod chứa payload không rõ nguồn",
+      "check": "Chỉ đọc cấu trúc/metadata; phân loại các file executable/script.",
+      "recommended_action": "Giữ inert bytes khi cần copy, tuyệt đối không chạy.",
+      "confidence": "high",
+      "sources": [
+        "https://github.com/FunkinCrew/Funkin/blob/main/docs/FNFC-SPEC.md",
+        "https://github.com/ShadowMario/FNF-PsychEngine/wiki/Lua-Script-API"
+      ]
+    },
+    {
+      "id": "zip-output-collision",
+      "area": "ZIP Structure & Safety",
+      "rule": "Output path collision sau chuẩn hóa ID/case phải được giải quyết trước khi repack.",
+      "keywords": [
+        "output",
+        "path",
+        "collision",
+        "overwrite"
+      ],
+      "symptom": "Một asset/song bị mất trong ZIP cuối",
+      "check": "Lập danh sách output paths và đếm collision.",
+      "recommended_action": "Dùng deterministic conflict policy hoặc stop; tạo collision report.",
+      "confidence": "high",
+      "sources": [
+        "https://github.com/FunkinCrew/Funkin/blob/main/docs/FNFC-SPEC.md"
+      ]
+    },
+    {
+      "id": "zip-preserve-unknown-assets",
+      "area": "ZIP Structure & Safety",
+      "rule": "Asset không nhận diện nhưng có thể được script tham chiếu không nên xóa trong chế độ không tối ưu.",
+      "keywords": [
+        "unknown",
+        "files",
+        "assets",
+        "preserve",
+        "mode"
+      ],
+      "symptom": "Mod thiếu hiệu ứng/background sau tối ưu",
+      "check": "So sánh file manifest input/output và reference graph.",
+      "recommended_action": "Mặc định preserve unknown assets; chỉ tối ưu khi đã chứng minh unused.",
+      "confidence": "high",
+      "sources": [
+        "https://github.com/FunkinCrew/Funkin/blob/main/docs/FNFC-SPEC.md"
+      ]
+    },
+    {
+      "id": "zip-optimize-vs-preserve",
+      "area": "ZIP Structure & Safety",
+      "rule": "Chế độ tối ưu và giữ nguyên phải khác nhau có chủ đích; optimize không được tự loại file mod-specific thiếu reference tĩnh.",
+      "keywords": [
+        "optimize",
+        "preserve",
+        "mod",
+        "mode"
+      ],
+      "symptom": "Mod sau tối ưu mất nội dung",
+      "check": "So sánh manifest, media hash và dependency graph.",
+      "recommended_action": "Không tối ưu file unknown/unreferenced nếu confidence thấp.",
+      "confidence": "high",
+      "sources": [
+        "https://github.com/FunkinCrew/Funkin/blob/main/docs/FNFC-SPEC.md"
+      ]
+    },
+    {
+      "id": "zip-utf8-filenames",
+      "area": "ZIP Structure & Safety",
+      "rule": "Tên entry Unicode phải được đọc/ghi UTF-8 nhất quán; tránh lỗi dấu tiếng Việt hoặc ký tự Nhật.",
+      "keywords": [
+        "zip",
+        "UTF-8",
+        "filenames",
+        "Japanese",
+        "Vietnamese"
+      ],
+      "symptom": "Tên nhân vật/bài bị lỗi ký tự",
+      "check": "Kiểm tra UTF-8 flag và round-trip filename.",
+      "recommended_action": "Giữ nguyên filename nếu JSZip hỗ trợ; không transliterate mặc định.",
+      "confidence": "high",
+      "sources": [
+        "https://github.com/FunkinCrew/Funkin/blob/main/docs/FNFC-SPEC.md"
+      ]
+    },
+    {
+      "id": "zip-asset-hash-audit",
+      "area": "ZIP Structure & Safety",
+      "rule": "Hash SHA-256 giúp kiểm tra tài nguyên được giữ nguyên sau repack; compare path+hash thay vì chỉ kích thước.",
+      "keywords": [
+        "SHA256",
+        "asset",
+        "hash",
+        "audit"
+      ],
+      "symptom": "Asset bị sửa ngoài ý muốn",
+      "check": "Hash input/output của file được copy nguyên trạng.",
+      "recommended_action": "Ghi danh sách file unchanged/modified/skipped vào report.",
+      "confidence": "high",
+      "sources": [
+        "https://github.com/FunkinCrew/Funkin/blob/main/docs/FNFC-SPEC.md"
+      ]
+    },
+    {
+      "id": "zip-report-reproducibility",
+      "area": "ZIP Structure & Safety",
+      "rule": "Báo cáo phải nêu nguồn, engine profile, version converter, mode và cảnh báo chuyển đổi để debug lần sau.",
+      "keywords": [
+        "conversion",
+        "report",
+        "source",
+        "mode",
+        "version",
+        "warnings"
+      ],
+      "symptom": "Không biết vì sao mod lỗi",
+      "check": "Kiểm tra report includes scan summary, warnings, mapping.",
+      "recommended_action": "Xuất report theo từng mod, không ghi đè báo cáo của song khác.",
+      "confidence": "high",
+      "sources": [
+        "https://github.com/FunkinCrew/Funkin/blob/main/docs/FNFC-SPEC.md"
+      ]
+    },
+    {
+      "id": "zip-no-fake-success",
+      "area": "ZIP Structure & Safety",
+      "rule": "ZIP tạo thành công chỉ chứng minh archive được tạo; không chứng minh mod chạy được trong game.",
+      "keywords": [
+        "zip",
+        "success",
+        "game",
+        "runtime",
+        "validation"
+      ],
+      "symptom": "Người dùng nghĩ mọi thứ đã tương thích",
+      "check": "Tách archive validity, JSON validity, conversion coverage và runtime success.",
+      "recommended_action": "Ghi rõ trạng thái mỗi cấp và test game target.",
+      "confidence": "high",
+      "sources": [
+        "https://github.com/FunkinCrew/Funkin/blob/main/docs/FNFC-SPEC.md"
+      ]
+    },
+    {
+      "id": "zip-keep-source-original",
+      "area": "ZIP Structure & Safety",
+      "rule": "Luôn giữ bản ZIP nguồn bất biến trong phiên làm việc; output tạo ở archive mới.",
+      "keywords": [
+        "original",
+        "source",
+        "immutable",
+        "conversion"
+      ],
+      "symptom": "Không thể quay lại bản gốc",
+      "check": "So sánh hash nguồn trước/sau và không mutate input blobs.",
+      "recommended_action": "Tạo output mới, giữ source file và report.",
+      "confidence": "high",
+      "sources": [
+        "https://github.com/FunkinCrew/Funkin/blob/main/docs/FNFC-SPEC.md"
+      ]
+    },
+    {
+      "id": "zip-resource-budgets",
+      "area": "ZIP Structure & Safety",
+      "rule": "Mỗi gói kiến thức rời không vượt 25,000,000 bytes và tổng gói đã cài không vượt budget 500,000,000 bytes.",
+      "keywords": [
+        "knowledge",
+        "pack",
+        "budget",
+        "500",
+        "MB",
+        "25",
+        "MB"
+      ],
+      "symptom": "Không tải được pack hoặc vượt ngân sách",
+      "check": "Kiểm tra manifest size và actual response blob size.",
+      "recommended_action": "Kiểm tra cả từng pack và tổng cumulative size trước cache.",
+      "confidence": "high",
+      "sources": [
+        "https://github.com/FunkinCrew/Funkin/blob/main/docs/FNFC-SPEC.md"
+      ]
+    }
+  ]
+}

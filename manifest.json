@@ -1,0 +1,183 @@
+{
+  "name": "FNF Conversion AI Knowledge Packs",
+  "version": "6.0.0",
+  "target": "FNF V-Slice 0.8.8",
+  "target_budget_bytes": 500000000,
+  "max_pack_bytes": 25000000,
+  "max_pack_count_at_full_size": 20,
+  "policy": "Tối đa 500,000,000 byte tổng; mỗi gói tối đa 25,000,000 byte. Đây là giới hạn cho phép, không phải dung lượng cần lấp đầy. Chỉ bổ sung kiến thức có kiểm thử/nguồn; không nhồi dữ liệu rỗng hoặc tài nguyên game không có quyền phân phối.",
+  "packs": [
+    {
+      "id": "song-foundation",
+      "name": "Cấu trúc bài hát",
+      "description": "FNFC, metadata, chart và audio paths.",
+      "file": "./packs/song-foundation.json?v=6.0.0",
+      "size_bytes": 779,
+      "max_bytes": 25000000,
+      "version": "6.0.0",
+      "rule_count": 3
+    },
+    {
+      "id": "song-variations",
+      "name": "Variations & độ khó",
+      "description": "Nhóm remix, difficulty và chart riêng.",
+      "file": "./packs/song-variations.json?v=6.0.0",
+      "size_bytes": 910,
+      "max_bytes": 25000000,
+      "version": "6.0.0",
+      "rule_count": 3
+    },
+    {
+      "id": "characters-stages",
+      "name": "Nhân vật & Stage",
+      "description": "Liên kết character IDs và stage IDs.",
+      "file": "./packs/characters-stages.json?v=6.0.0",
+      "size_bytes": 855,
+      "max_bytes": 25000000,
+      "version": "6.0.0",
+      "rule_count": 3
+    },
+    {
+      "id": "scripts-events",
+      "name": "Script & sự kiện",
+      "description": "Script compatibility và an toàn.",
+      "file": "./packs/scripts-events.json?v=6.0.0",
+      "size_bytes": 841,
+      "max_bytes": 25000000,
+      "version": "6.0.0",
+      "rule_count": 3
+    },
+    {
+      "id": "asset-validation",
+      "name": "Ảnh, atlas & an toàn",
+      "description": "Atlas, assets và path validation.",
+      "file": "./packs/asset-validation.json?v=6.0.0",
+      "size_bytes": 924,
+      "max_bytes": 25000000,
+      "version": "6.0.0",
+      "rule_count": 3
+    },
+    {
+      "id": "event-matrix",
+      "name": "Ánh xạ event",
+      "description": "Psych events: mapped/approx/manual/unsupported.",
+      "file": "./packs/event-matrix.json?v=6.0.0",
+      "size_bytes": 4244,
+      "max_bytes": 25000000,
+      "version": "6.0.0",
+      "rule_count": 14
+    },
+    {
+      "id": "script-migration",
+      "name": "Chuyển script Lua",
+      "description": "Phân tích script và manual migration.",
+      "file": "./packs/script-migration.json?v=6.0.0",
+      "size_bytes": 2057,
+      "max_bytes": 25000000,
+      "version": "6.0.0",
+      "rule_count": 8
+    },
+    {
+      "id": "chart-diagnostics",
+      "name": "Chart & nốt dài",
+      "description": "Phân tích chart Psych, lane, sustain, BPM, offset, events và độ khó.",
+      "file": "./packs/chart-diagnostics.json?v=6.0.0",
+      "size_bytes": 21654,
+      "max_bytes": 25000000,
+      "version": "6.0.0",
+      "rule_count": 27
+    },
+    {
+      "id": "song-metadata-levels",
+      "name": "Song, variation & level",
+      "description": "Metadata, Freeplay, Story Mode, remix và audio ID.",
+      "file": "./packs/song-metadata-levels.json?v=6.0.0",
+      "size_bytes": 15299,
+      "max_bytes": 25000000,
+      "version": "6.0.0",
+      "rule_count": 20
+    },
+    {
+      "id": "character-atlas-diagnostics",
+      "name": "Nhân vật & Atlas",
+      "description": "Sparrow, Packer, AnimateAtlas, animation, offset và health icon.",
+      "file": "./packs/character-atlas-diagnostics.json?v=6.0.0",
+      "size_bytes": 16279,
+      "max_bytes": 25000000,
+      "version": "6.0.0",
+      "rule_count": 21
+    },
+    {
+      "id": "stage-position-calibration",
+      "name": "Stage & căn vị trí",
+      "description": "Feet-anchor, camera, props, scale, zIndex, parallax và preview.",
+      "file": "./packs/stage-position-calibration.json?v=6.0.0",
+      "size_bytes": 15486,
+      "max_bytes": 25000000,
+      "version": "6.0.0",
+      "rule_count": 20
+    },
+    {
+      "id": "script-event-migration",
+      "name": "Lua, HScript & Events",
+      "description": "Phân loại script, event, gameplay và rủi ro runtime.",
+      "file": "./packs/script-event-migration.json?v=6.0.0",
+      "size_bytes": 17045,
+      "max_bytes": 25000000,
+      "version": "6.0.0",
+      "rule_count": 21
+    },
+    {
+      "id": "audio-media-assets",
+      "name": "Audio, video & ảnh",
+      "description": "Voice stems, Inst, codec, atlas companion và media runtime.",
+      "file": "./packs/audio-media-assets.json?v=6.0.0",
+      "size_bytes": 11173,
+      "max_bytes": 25000000,
+      "version": "6.0.0",
+      "rule_count": 15
+    },
+    {
+      "id": "archive-safety-diagnostics",
+      "name": "ZIP, cấu trúc & an toàn",
+      "description": "Root detection, path traversal, archive collision và kiểm soát dung lượng.",
+      "file": "./packs/archive-safety-diagnostics.json?v=6.0.0",
+      "size_bytes": 11799,
+      "max_bytes": 25000000,
+      "version": "6.0.0",
+      "rule_count": 16
+    },
+    {
+      "id": "runtime-playtest-checklist",
+      "name": "Kiểm thử runtime & Android",
+      "description": "Checklist gameplay, nốt dài, stage, menu, hiệu năng và kiểm chứng.",
+      "file": "./packs/runtime-playtest-checklist.json?v=6.0.0",
+      "size_bytes": 14118,
+      "max_bytes": 25000000,
+      "version": "6.0.0",
+      "rule_count": 19
+    },
+    {
+      "id": "error-diagnostics-playbooks",
+      "name": "Chẩn đoán lỗi thường gặp",
+      "description": "Playbook sửa lỗi menu, vị trí, chart, Gemini API và cache.",
+      "file": "./packs/error-diagnostics-playbooks.json?v=6.0.0",
+      "size_bytes": 14760,
+      "max_bytes": 25000000,
+      "version": "6.0.0",
+      "rule_count": 18
+    },
+    {
+      "id": "conversion-workbench",
+      "name": "Kiểm soát chuyển đổi & QA nâng cao",
+      "description": "Đối chiếu dữ liệu trước/sau, bảo toàn chart, script, assets và QA Android.",
+      "file": "./packs/conversion-workbench.json?v=6.0.0",
+      "size_bytes": 21822,
+      "max_bytes": 25000000,
+      "version": "6.0.0",
+      "rule_count": 26
+    }
+  ],
+  "declared_pack_bytes": 170045,
+  "pack_count": 17
+}

@@ -1,0 +1,24 @@
+{
+  "schema": "fnf-ai-knowledge-pack/1.0",
+  "id": "song-foundation",
+  "name": "Cấu trúc bài hát",
+  "version": "6.0.0",
+  "target": "FNF V-Slice 0.8.8",
+  "rules": [
+    {
+      "id": "fnfc-package",
+      "area": "FNFC",
+      "rule": "FNFC là gói ZIP có thể chứa manifest.json, metadata JSON, chart JSON, Inst.ogg và voice stems."
+    },
+    {
+      "id": "song-directory",
+      "area": "Song paths",
+      "rule": "Đặt metadata và chart trong data/songs/<songId>; đặt tệp âm thanh tương ứng trong songs/<songId>."
+    },
+    {
+      "id": "song-discovery",
+      "area": "Freeplay",
+      "rule": "Một bài hát cần được gắn với Story Mode level để xuất hiện trong Freeplay theo tài liệu modding chính thức."
+    }
+  ]
+}

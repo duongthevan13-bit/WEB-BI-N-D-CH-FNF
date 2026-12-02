@@ -1,0 +1,503 @@
+{
+  "schema": "fnf-ai-knowledge-pack/1.1",
+  "id": "conversion-workbench",
+  "name": "Kiểm soát chuyển đổi & QA nâng cao",
+  "version": "6.0.0",
+  "target": "FNF V-Slice 0.8.8",
+  "scope": "Bộ quy tắc thực hành biên soạn cho chuyển mod Psych Engine; không thay thế kiểm thử thực tế trên đúng bản game.",
+  "rules": [
+    {
+      "id": "wb-missing-song-freeplay",
+      "area": "Song / Freeplay",
+      "rule": "Sau khi chuyển, kiểm tra song ID đồng thời ở thư mục chart, metadata, audio và danh sách Freeplay; tồn tại chart không tự động đảm bảo bài xuất hiện trong menu.",
+      "keywords": [
+        "missing",
+        "song",
+        "freeplay",
+        "menu"
+      ],
+      "symptom": "Thiếu bài trong Freeplay",
+      "check": "Đối chiếu metadata song, level/song list, ID chuẩn hóa và asset path.",
+      "recommended_action": "Sửa mọi tham chiếu ID theo cùng một slug; thêm entry menu phù hợp định dạng của đúng V-Slice build, rồi kiểm tra trong game.",
+      "confidence": "high",
+      "sources": [
+        "https://funkincrew.github.io/funkin-modding-docs/02-custom-songs-and-custom-levels/02-01-creating-a-chart.html",
+        "https://github.com/FunkinCrew/Funkin/blob/main/docs/FNFC-SPEC.md"
+      ]
+    },
+    {
+      "id": "wb-chart-count-regression",
+      "area": "Chart / dữ liệu",
+      "rule": "Ghi số lượng chart, section, note và event trước/sau chuyển đổi; mọi chênh lệch phải được giải thích trong báo cáo.",
+      "keywords": [
+        "chart",
+        "count",
+        "notes",
+        "missing"
+      ],
+      "symptom": "Mất nốt hoặc mất độ khó",
+      "check": "So sánh số chart theo song+difficulty và tổng note count nguồn/đích.",
+      "recommended_action": "Không bỏ chart parse-fail âm thầm; lưu nguyên JSON lỗi vào báo cáo và đánh dấu chuyển đổi chưa hoàn chỉnh.",
+      "confidence": "high",
+      "sources": [
+        "https://funkincrew.github.io/funkin-modding-docs/02-custom-songs-and-custom-levels/02-01-creating-a-chart.html",
+        "https://github.com/FunkinCrew/Funkin/blob/main/docs/FNFC-SPEC.md"
+      ]
+    },
+    {
+      "id": "wb-sustain-duration",
+      "area": "Chart / nốt dài",
+      "rule": "Nốt giữ (sustain) cần bảo toàn thời điểm bắt đầu, độ dài và lane; không chuyển duration thành số hit rời nếu định dạng đích hỗ trợ hold note.",
+      "keywords": [
+        "sustain",
+        "hold",
+        "note",
+        "length"
+      ],
+      "symptom": "Nốt dài bị đứng rồi biến mất",
+      "check": "So sánh sustain length, note end time và thời lượng audio; kiểm tra ít nhất đầu/giữa/cuối hold.",
+      "recommended_action": "Giữ duration theo đơn vị của schema đích đã xác minh; thử bằng runtime trên thiết bị, không chỉ dựa vào JSON.",
+      "confidence": "high",
+      "sources": [
+        "https://funkincrew.github.io/funkin-modding-docs/02-custom-songs-and-custom-levels/02-01-creating-a-chart.html",
+        "https://github.com/FunkinCrew/Funkin/blob/main/docs/FNFC-SPEC.md"
+      ]
+    },
+    {
+      "id": "wb-lane-side-mapping",
+      "area": "Chart / lane",
+      "rule": "Ánh xạ lane Psych phải xét mustHitSection và ownership, không chỉ lấy lane 0–3 hoặc 4–7 theo một chiều cố định.",
+      "keywords": [
+        "mustHitSection",
+        "lane",
+        "side",
+        "mapping"
+      ],
+      "symptom": "Nốt đối thủ sang phía người chơi",
+      "check": "Đối chiếu section mustHitSection, noteData và ownership của lane trước/sau.",
+      "recommended_action": "Lập bảng chuyển lane có kiểm tra cho cả section của đối thủ và người chơi; phát hiện giá trị lane ngoài miền.",
+      "confidence": "high",
+      "sources": [
+        "https://funkincrew.github.io/funkin-modding-docs/02-custom-songs-and-custom-levels/02-01-creating-a-chart.html",
+        "https://github.com/FunkinCrew/Funkin/blob/main/docs/FNFC-SPEC.md"
+      ]
+    },
+    {
+      "id": "wb-bpm-change-timing",
+      "area": "Chart / BPM",
+      "rule": "BPM changes phải giữ vị trí thời gian và thứ tự; nếu chuyển thành tempo map, kiểm tra thời gian tích lũy qua từng mốc.",
+      "keywords": [
+        "bpm",
+        "change",
+        "tempo",
+        "map",
+        "offset"
+      ],
+      "symptom": "Nốt lệch nhịp sau đoạn đổi BPM",
+      "check": "So sánh thời điểm của các mốc BPM và note ở trước/sau từng mốc.",
+      "recommended_action": "Tính lại song position bằng tempo map; không áp một BPM cố định cho toàn bài nếu nguồn có thay đổi.",
+      "confidence": "high",
+      "sources": [
+        "https://funkincrew.github.io/funkin-modding-docs/02-custom-songs-and-custom-levels/02-01-creating-a-chart.html",
+        "https://github.com/FunkinCrew/Funkin/blob/main/docs/FNFC-SPEC.md"
+      ]
+    },
+    {
+      "id": "wb-audio-stem-pairing",
+      "area": "Audio / stems",
+      "rule": "Instrumental và vocal stems phải được ghép với cùng song ID, cùng variation/difficulty khi định dạng nguồn phân biệt.",
+      "keywords": [
+        "Inst",
+        "Voices",
+        "stems",
+        "audio"
+      ],
+      "symptom": "Nhạc nền chạy nhưng mất giọng hát",
+      "check": "Kiểm tra file tồn tại, tên stem, codec, độ dài và metadata tham chiếu.",
+      "recommended_action": "Không tự đổi tên một stem nếu chưa cập nhật mọi tham chiếu; báo cáo riêng stem thiếu hoặc không giải mã được.",
+      "confidence": "high",
+      "sources": [
+        "https://funkincrew.github.io/funkin-modding-docs/"
+      ]
+    },
+    {
+      "id": "wb-audio-offset-units",
+      "area": "Audio / offset",
+      "rule": "Audio offset phải ghi rõ đơn vị và dấu; không trộn milliseconds, seconds, samples hoặc offset âm/dương.",
+      "keywords": [
+        "audio",
+        "offset",
+        "ms",
+        "seconds",
+        "samples"
+      ],
+      "symptom": "Nhạc và nốt lệch đều",
+      "check": "Kiểm tra offset ở metadata, chart, audio header và mốc đồng bộ đầu bài.",
+      "recommended_action": "Lưu offset nguồn và offset đích riêng trong report; xác minh bằng waveform hoặc gameplay.",
+      "confidence": "high",
+      "sources": [
+        "https://funkincrew.github.io/funkin-modding-docs/"
+      ]
+    },
+    {
+      "id": "wb-chart-difficulty-files",
+      "area": "Song / độ khó",
+      "rule": "Quét toàn bộ chart file của mỗi song; không mặc định chỉ có normal hoặc một JSON duy nhất.",
+      "keywords": [
+        "difficulty",
+        "chart",
+        "json",
+        "files"
+      ],
+      "symptom": "Thiếu Hard/Expert sau chuyển",
+      "check": "Liệt kê chart theo song ID và tên độ khó; phát hiện tên trùng sau chuẩn hóa.",
+      "recommended_action": "Giữ từng difficulty thành chart riêng theo layout đích đã kiểm tra; cập nhật song metadata/level nếu cần.",
+      "confidence": "high",
+      "sources": [
+        "https://funkincrew.github.io/funkin-modding-docs/02-custom-songs-and-custom-levels/02-01-creating-a-chart.html",
+        "https://github.com/FunkinCrew/Funkin/blob/main/docs/FNFC-SPEC.md"
+      ]
+    },
+    {
+      "id": "wb-variation-separation",
+      "area": "Song / variation",
+      "rule": "Các bản remix/variation có thể cần ID và chart/audio riêng; không gộp chart của các variation chỉ vì display name giống nhau.",
+      "keywords": [
+        "variation",
+        "remix",
+        "chart",
+        "id"
+      ],
+      "symptom": "Remix phát sai chart hoặc nhạc",
+      "check": "So sánh variation ID, song ID, chart path, instrumental và vocal stem.",
+      "recommended_action": "Tách namespace/ID nhất quán và tạo test case cho từng variation.",
+      "confidence": "medium",
+      "sources": [
+        "https://funkincrew.github.io/funkin-modding-docs/02-custom-songs-and-custom-levels/02-01-creating-a-chart.html",
+        "https://github.com/FunkinCrew/Funkin/blob/main/docs/FNFC-SPEC.md"
+      ]
+    },
+    {
+      "id": "wb-health-icon-independent-asset",
+      "area": "Character / health icon",
+      "rule": "Health icon là tài nguyên UI riêng; sprite nhân vật chuyển được không chứng minh icon đã tồn tại hoặc đúng tên.",
+      "keywords": [
+        "health",
+        "icon",
+        "iconGrid",
+        "icon",
+        "asset"
+      ],
+      "symptom": "Icon trên thanh máu biến mất",
+      "check": "Kiểm tra atlas/icon image, frame key và đường dẫn tham chiếu trong character data.",
+      "recommended_action": "Giữ hoặc tạo asset icon hợp lệ từ nguồn có quyền sử dụng; ghi rõ nếu phải dùng placeholder.",
+      "confidence": "high",
+      "sources": [
+        "https://funkincrew.github.io/funkin-modding-docs/"
+      ]
+    },
+    {
+      "id": "wb-character-facing-direction",
+      "area": "Character / facing",
+      "rule": "Hướng nhìn nhân vật phải được xác minh theo vị trí/opponent role và animation offsets; đừng chỉ mirror toàn bộ ảnh khi đổi vị trí.",
+      "keywords": [
+        "character",
+        "facing",
+        "flipX",
+        "opponent"
+      ],
+      "symptom": "Nhân vật quay sai hướng",
+      "check": "Kiểm tra flipX, character role, animation frame orientation và camera position.",
+      "recommended_action": "Chọn quy tắc flip theo từng nhân vật; kiểm tra sing directions và idle trong scene thật.",
+      "confidence": "high",
+      "sources": [
+        "https://funkincrew.github.io/funkin-modding-docs/"
+      ]
+    },
+    {
+      "id": "wb-character-origin-feet",
+      "area": "Character / geometry",
+      "rule": "Căn nhân vật theo điểm chân/ground anchor ổn định; đổi kích thước atlas mà giữ nguyên offset cũ có thể làm nhân vật trôi.",
+      "keywords": [
+        "feet",
+        "anchor",
+        "origin",
+        "scale",
+        "offset"
+      ],
+      "symptom": "Nhân vật lơ lửng hoặc chìm xuống sàn",
+      "check": "So sánh source frame bounds, scale, position, feet anchor và nền stage.",
+      "recommended_action": "Dùng anchor chân và hiệu chỉnh X/Y độc lập; lưu số đo theo từng nhân vật, không áp một offset chung.",
+      "confidence": "high",
+      "sources": [
+        "https://funkincrew.github.io/funkin-modding-docs/"
+      ]
+    },
+    {
+      "id": "wb-healthbar-role-cast",
+      "area": "Stage / cast",
+      "rule": "Stage cần vai trò nhân vật opponent/player/gf được gán đúng; cast sai có thể khiến nhân vật biến mất hoặc trùng vị trí.",
+      "keywords": [
+        "stage",
+        "cast",
+        "opponent",
+        "player",
+        "gf"
+      ],
+      "symptom": "Sai vị trí hoặc thiếu nhân vật",
+      "check": "Kiểm tra character IDs, role assignment, z-index và stage layout.",
+      "recommended_action": "Tạo mapping cast riêng cho từng stage và kiểm tra song-level override.",
+      "confidence": "medium",
+      "sources": [
+        "https://funkincrew.github.io/funkin-modding-docs/"
+      ]
+    },
+    {
+      "id": "wb-stage-merge-preserve-stock",
+      "area": "Stage / merge",
+      "rule": "Khi mod thay một phần stage mặc định, merge cần giữ trường stock không bị mod override; không thay toàn bộ stage bằng object rỗng.",
+      "keywords": [
+        "stage",
+        "merge",
+        "stock",
+        "default",
+        "override"
+      ],
+      "symptom": "Stage bị thiếu props hoặc background",
+      "check": "So sánh source stage keys với stock manifest của đúng bản đích.",
+      "recommended_action": "Merge theo trường có chủ đích, ghi rõ override; không suy đoán tài nguyên stock không có trong manifest index.",
+      "confidence": "high",
+      "sources": [
+        "https://funkincrew.github.io/funkin-modding-docs/"
+      ]
+    },
+    {
+      "id": "wb-camera-position-separation",
+      "area": "Stage / camera",
+      "rule": "World position, character offset và camera follow offset là ba hệ tọa độ khác nhau; không cộng dồn lẫn nhau.",
+      "keywords": [
+        "cameraOffsets",
+        "camera",
+        "follow",
+        "stage",
+        "position"
+      ],
+      "symptom": "Nhân vật đúng chỗ nhưng camera sai",
+      "check": "Đọc riêng stage object position, character placement và camera target/follow.",
+      "recommended_action": "Lưu từng lớp transform độc lập; kiểm tra camera ở idle và từng animation.",
+      "confidence": "high",
+      "sources": [
+        "https://funkincrew.github.io/funkin-modding-docs/"
+      ]
+    },
+    {
+      "id": "wb-atlas-companion-files",
+      "area": "Asset / atlas",
+      "rule": "Atlas sprite thường cần image và companion metadata/XML/JSON tương ứng; chỉ sao chép PNG có thể làm hỏng animation.",
+      "keywords": [
+        "atlas",
+        "xml",
+        "png",
+        "frames",
+        "companion"
+      ],
+      "symptom": "Nhân vật mất animation hoặc không nạp",
+      "check": "Tìm atlas pairs cùng basename, frame names, texture dimensions và render type.",
+      "recommended_action": "Giữ đúng bộ file đồng hành; chỉ tái đóng gói khi schema atlas đích đã xác minh.",
+      "confidence": "high",
+      "sources": [
+        "https://funkincrew.github.io/funkin-modding-docs/"
+      ]
+    },
+    {
+      "id": "wb-video-playback-not-portable",
+      "area": "Media / video",
+      "rule": "Cách phát video của mod không mặc nhiên tương thích giữa engine/platform; codec, texture upload và lifecycle cần kiểm chứng riêng.",
+      "keywords": [
+        "video",
+        "playback",
+        "codec",
+        "lifecycle",
+        "android"
+      ],
+      "symptom": "Video đen, lệch khung hoặc treo",
+      "check": "Đối chiếu codec, resolution, frame rate, audio sync, pause/resume và API phát trên Android.",
+      "recommended_action": "Báo rõ video chưa chuyển; chọn player tương thích runtime đích hoặc cung cấp ảnh/video fallback đã kiểm thử.",
+      "confidence": "high",
+      "sources": [
+        "https://funkincrew.github.io/funkin-modding-docs/"
+      ]
+    },
+    {
+      "id": "wb-lua-not-executed",
+      "area": "Script / safety",
+      "rule": "Lua/HScript/Haxe trong ZIP chỉ được đọc tĩnh; không thực thi script nguồn trong trình duyệt hoặc converter.",
+      "keywords": [
+        "lua",
+        "hscript",
+        "code",
+        "execute",
+        "security"
+      ],
+      "symptom": "Mod phụ thuộc script",
+      "check": "Phân loại API và event được gọi, các file require/import và phụ thuộc.",
+      "recommended_action": "Sinh báo cáo migration và giữ source trong thư mục tham khảo tùy chọn; không tự tuyên bố script đã chuyển.",
+      "confidence": "high",
+      "sources": [
+        "https://funkincrew.github.io/funkin-modding-docs/"
+      ]
+    },
+    {
+      "id": "wb-custom-note-mechanics",
+      "area": "Gameplay / custom note",
+      "rule": "Custom note type thường gắn logic gameplay; đổi màu hoặc tên note không thay thế được cơ chế hit/miss/sustain của nó.",
+      "keywords": [
+        "custom",
+        "note",
+        "type",
+        "gameplay",
+        "mechanic"
+      ],
+      "symptom": "Custom note thành note thường",
+      "check": "Tìm callback/script liên quan và ghi lại hành vi note theo hit, miss, hold, health.",
+      "recommended_action": "Đánh dấu unsupported/manual cho đến khi có implementation đích và gameplay test.",
+      "confidence": "high",
+      "sources": [
+        "https://funkincrew.github.io/funkin-modding-docs/"
+      ]
+    },
+    {
+      "id": "wb-custom-events-not-silent-drop",
+      "area": "Gameplay / events",
+      "rule": "Custom events phải được giữ, ánh xạ hoặc báo unsupported; không lặng lẽ xóa event không nhận dạng.",
+      "keywords": [
+        "custom",
+        "events",
+        "event",
+        "migration",
+        "unsupported"
+      ],
+      "symptom": "Mất hiệu ứng/logic giữa bài",
+      "check": "Đối chiếu event count, event name, trigger timestamp và parameters.",
+      "recommended_action": "Ghi event nguồn, target mapping, confidence và lý do không chuyển; giữ payload nguyên trong report.",
+      "confidence": "high",
+      "sources": [
+        "https://funkincrew.github.io/funkin-modding-docs/"
+      ]
+    },
+    {
+      "id": "wb-json-merge-path-validation",
+      "area": "Output / JSON",
+      "rule": "Mọi JSON tạo ra phải parse lại và mọi đường dẫn đầu ra phải được kiểm tra tương đối trước khi nén.",
+      "keywords": [
+        "json",
+        "validation",
+        "path",
+        "traversal",
+        "output"
+      ],
+      "symptom": "Game không nạp file hoặc file ghi đè",
+      "check": "Parse từng JSON, tìm duplicate keys nếu có scanner phù hợp, kiểm tra path traversal và collision.",
+      "recommended_action": "Dừng export khi JSON bắt buộc lỗi hoặc path nguy hiểm; ghi đường dẫn gây lỗi.",
+      "confidence": "high",
+      "sources": [
+        "https://funkincrew.github.io/funkin-modding-docs/"
+      ]
+    },
+    {
+      "id": "wb-case-sensitive-asset-paths",
+      "area": "Asset / paths",
+      "rule": "Kiểm tra chữ hoa/chữ thường trong asset paths vì môi trường đích có thể phân biệt tên file; không phụ thuộc Windows case-insensitive.",
+      "keywords": [
+        "case",
+        "sensitive",
+        "filename",
+        "asset",
+        "path"
+      ],
+      "symptom": "Ảnh/audio không tìm thấy trên Android",
+      "check": "So sánh chính xác từng ký tự trong path JSON với tên entry ZIP.",
+      "recommended_action": "Sửa tham chiếu hoặc tên file thống nhất và kiểm tra collision sau chuẩn hóa lowercase.",
+      "confidence": "high",
+      "sources": [
+        "https://funkincrew.github.io/funkin-modding-docs/"
+      ]
+    },
+    {
+      "id": "wb-optimized-vs-full-mode",
+      "area": "Conversion / preservation",
+      "rule": "Chế độ tối ưu và giữ nguyên cần có hành vi tường minh: tối ưu bỏ phần không cần; full mode giữ source/asset tham khảo mà không giả vờ đã dịch.",
+      "keywords": [
+        "optimized",
+        "full",
+        "mode",
+        "preserve",
+        "original"
+      ],
+      "symptom": "Thiếu tệp gốc sau export",
+      "check": "So sánh manifest input/output và kiểm tra thư mục nguồn được giữ lại.",
+      "recommended_action": "Báo cáo số file chuyển, bỏ, giữ làm tham khảo và lý do bỏ; full mode không kích hoạt script nguồn.",
+      "confidence": "high",
+      "sources": [
+        "https://funkincrew.github.io/funkin-modding-docs/"
+      ]
+    },
+    {
+      "id": "wb-output-json-roundtrip",
+      "area": "Output / validation",
+      "rule": "JSON output phải parse được sau cùng; riêng chart cần đối chiếu count và timestamp sau serialize/deserialize.",
+      "keywords": [
+        "json",
+        "roundtrip",
+        "chart",
+        "serialization"
+      ],
+      "symptom": "Mod có JSON nhưng không load",
+      "check": "Parse output lần nữa, so sánh note/event count và trường bắt buộc.",
+      "recommended_action": "Chạy round-trip assertions trước khi đưa file vào ZIP; fail export nếu dữ liệu bắt buộc mất.",
+      "confidence": "high",
+      "sources": [
+        "https://funkincrew.github.io/funkin-modding-docs/"
+      ]
+    },
+    {
+      "id": "wb-android-runtime-proof",
+      "area": "QA / Android",
+      "rule": "Kiểm tra cấu trúc và tạo ZIP không chứng minh mod chạy trên Android; cần cài vào đúng build và chơi thử.",
+      "keywords": [
+        "android",
+        "runtime",
+        "test",
+        "apk",
+        "mobile"
+      ],
+      "symptom": "Export được nhưng game crash",
+      "check": "Test Freeplay listing, load chart, note lanes, sustain, voices, health icon, character/stage và pause/resume.",
+      "recommended_action": "Ghi rõ test platform, build/version, kết quả và lỗi; không đánh dấu pass nếu chưa chạy game.",
+      "confidence": "high",
+      "sources": [
+        "https://funkincrew.github.io/funkin-modding-docs/"
+      ]
+    },
+    {
+      "id": "wb-safe-zip-preflight",
+      "area": "Security / archive",
+      "rule": "Giới hạn archive trước khi đọc và sau khi đọc metadata; chặn quá nhiều file, file đơn quá lớn và tỷ lệ giải nén bất thường.",
+      "keywords": [
+        "zip",
+        "bomb",
+        "archive",
+        "size",
+        "entry",
+        "count"
+      ],
+      "symptom": "Trình duyệt treo hoặc hết RAM",
+      "check": "Kiểm tra upload size, central-directory count, expanded bytes, per-entry bytes và compression ratio.",
+      "recommended_action": "Dừng trước xử lý khi vượt ngưỡng; thông báo ngưỡng cụ thể và không thực thi nội dung.",
+      "confidence": "high",
+      "sources": [
+        "https://funkincrew.github.io/funkin-modding-docs/"
+      ]
+    }
+  ]
+}

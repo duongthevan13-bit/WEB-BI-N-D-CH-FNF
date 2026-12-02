@@ -1,0 +1,397 @@
+{
+  "schema": "fnf-ai-knowledge-pack/1.1",
+  "id": "character-atlas-diagnostics",
+  "name": "Nhân vật & Atlas",
+  "version": "6.0.0",
+  "target": "FNF V-Slice 0.8.8",
+  "scope": "Curated FNF conversion knowledge. Version-sensitive fields are marked and must be checked against the exact V-Slice 0.8.8 build.",
+  "rules": [
+    {
+      "id": "char-render-type-match",
+      "area": "Character & Atlas",
+      "rule": "renderType quyết định parser atlas; Sparrow dùng XML, Packer dùng TXT, AnimateAtlas dùng JSON symbol data, MultiSparrow dùng nhiều spritesheet.",
+      "keywords": [
+        "renderType",
+        "sparrow",
+        "packer",
+        "animateatlas",
+        "multisparrow"
+      ],
+      "symptom": "Nhân vật hiện khung trắng hoặc lỗi atlas",
+      "check": "Đối chiếu renderType với đúng companion file.",
+      "recommended_action": "Chọn parser đúng loại; không đổi renderType nếu chưa chuyển cả atlas.",
+      "confidence": "high",
+      "sources": [
+        "https://github.com/FunkinCrew/Funkin/blob/main/source/funkin/data/character/CharacterData.hx"
+      ]
+    },
+    {
+      "id": "char-asset-path",
+      "area": "Character & Atlas",
+      "rule": "assetPath phải resolve từ thư mục images theo quy tắc renderType; extension và atlas companion cần xác minh.",
+      "keywords": [
+        "assetPath",
+        "images",
+        "png",
+        "xml",
+        "txt"
+      ],
+      "symptom": "Character data tồn tại nhưng sprite không hiện",
+      "check": "Kiểm tra base assetPath và các file .png/.xml/.txt/.json tương ứng.",
+      "recommended_action": "Không ghép extension đoán; report file thiếu và path được thử.",
+      "confidence": "high",
+      "sources": [
+        "https://github.com/FunkinCrew/Funkin/blob/main/source/funkin/data/character/CharacterData.hx"
+      ]
+    },
+    {
+      "id": "char-animations-required",
+      "area": "Character & Atlas",
+      "rule": "Character data cần danh sách animation hợp lệ và startingAnimation tồn tại; tên chính xác/prefix phải khớp atlas.",
+      "keywords": [
+        "animations",
+        "startingAnimation",
+        "prefix"
+      ],
+      "symptom": "Nhân vật đứng yên hoặc thiếu idle",
+      "check": "Liệt kê animation entries, prefix và frame labels trong atlas.",
+      "recommended_action": "Tạo mapping animation từ prefix nguồn sang prefix đích; validate starting animation.",
+      "confidence": "high",
+      "sources": [
+        "https://github.com/FunkinCrew/Funkin/blob/main/source/funkin/data/character/CharacterData.hx"
+      ]
+    },
+    {
+      "id": "char-frame-indices-zero-based",
+      "area": "Character & Atlas",
+      "rule": "frameIndices được đánh chỉ số từ 0 theo tài liệu; giá trị ngoài range có thể tạo animation rỗng.",
+      "keywords": [
+        "frameIndices",
+        "zero",
+        "based",
+        "atlas",
+        "frame"
+      ],
+      "symptom": "Animation chỉ hiện một phần hoặc không hiện",
+      "check": "So sánh indices với số frame prefix.",
+      "recommended_action": "Giữ indices hợp lệ theo nguồn; không tự giảm 1 nếu nguồn đã zero-based.",
+      "confidence": "high",
+      "sources": [
+        "https://funkincrew.github.io/funkin-modding-docs/04-custom-stages/04-01-creating-a-stage.html"
+      ]
+    },
+    {
+      "id": "char-multi-sparrow-atlas",
+      "area": "Character & Atlas",
+      "rule": "MultiSparrow cần các atlas phụ được khai báo đúng assetPath ở animation liên quan; không gộp tất cả frame vào một texture mà thiếu mapping.",
+      "keywords": [
+        "multisparrow",
+        "secondary",
+        "atlas",
+        "assetPath"
+      ],
+      "symptom": "Một số animation mất sprite",
+      "check": "Kiểm tra atlas phụ và từng animation assetPath.",
+      "recommended_action": "Giữ file atlas riêng; map animation prefix sang đúng atlas.",
+      "confidence": "high",
+      "sources": [
+        "https://funkincrew.github.io/funkin-modding-docs/04-custom-stages/04-01-creating-a-stage.html"
+      ]
+    },
+    {
+      "id": "char-scale-numeric",
+      "area": "Character & Atlas",
+      "rule": "scale phải là số hữu hạn và dương; không lấy kích thước canvas làm scale mặc định.",
+      "keywords": [
+        "character",
+        "scale",
+        "float"
+      ],
+      "symptom": "Nhân vật quá to/nhỏ",
+      "check": "Đọc scale nguồn và tính bounding box của frame thực.",
+      "recommended_action": "Giữ scale nguồn đã hiệu chỉnh; báo nếu scale null/0/negative.",
+      "confidence": "high",
+      "sources": [
+        "https://github.com/FunkinCrew/Funkin/blob/main/source/funkin/data/character/CharacterData.hx"
+      ]
+    },
+    {
+      "id": "char-offset-vs-stage-position",
+      "area": "Character & Atlas",
+      "rule": "Character offsets không đồng nghĩa với stage character position; không cộng cùng một offset vào cả hai nơi.",
+      "keywords": [
+        "character",
+        "offsets",
+        "stage",
+        "position",
+        "double",
+        "offset"
+      ],
+      "symptom": "Nhân vật bị lệch gấp đôi",
+      "check": "Tách global offsets, animation offsets và stage anchor.",
+      "recommended_action": "Lưu từng offset theo đúng trường đích và ghi phép biến đổi.",
+      "confidence": "high",
+      "sources": [
+        "https://github.com/FunkinCrew/Funkin/blob/main/source/funkin/data/character/CharacterData.hx",
+        "https://funkincrew.github.io/funkin-modding-docs/04-custom-stages/04-01-creating-a-stage.html"
+      ]
+    },
+    {
+      "id": "char-camera-offsets",
+      "area": "Character & Atlas",
+      "rule": "cameraOffsets chỉnh điểm nhìn khi focus; chúng không dịch sprite trên sân khấu.",
+      "keywords": [
+        "cameraOffsets",
+        "camera",
+        "focus",
+        "position"
+      ],
+      "symptom": "Nhân vật đúng chỗ nhưng camera lệch",
+      "check": "So sánh camera focus khi nhân vật được chọn.",
+      "recommended_action": "Chỉnh cameraOffsets riêng sau khi stage position đã đúng.",
+      "confidence": "high",
+      "sources": [
+        "https://github.com/FunkinCrew/Funkin/blob/main/source/funkin/data/character/CharacterData.hx"
+      ]
+    },
+    {
+      "id": "char-animation-offsets",
+      "area": "Character & Atlas",
+      "rule": "Mỗi animation có thể có offset riêng; đừng thay mọi animation bằng một offset tổng.",
+      "keywords": [
+        "animation",
+        "offsets",
+        "sing",
+        "idle",
+        "dance"
+      ],
+      "symptom": "Idle đúng nhưng sing animation lệch",
+      "check": "So sánh offsets trong từng animation và frame geometry.",
+      "recommended_action": "Giữ offset riêng; chỉ normalize nếu mọi animation cùng sai do lỗi gốc.",
+      "confidence": "high",
+      "sources": [
+        "https://github.com/FunkinCrew/Funkin/blob/main/source/funkin/data/character/CharacterData.hx"
+      ]
+    },
+    {
+      "id": "char-flip-direction",
+      "area": "Character & Atlas",
+      "rule": "flipX/flipY cấp character hoặc animation có thể ảnh hưởng hướng; kiểm tra thứ tự flip với facing/offset.",
+      "keywords": [
+        "flipX",
+        "flipY",
+        "facing",
+        "direction"
+      ],
+      "symptom": "Nhân vật quay lưng hoặc hướng sai",
+      "check": "Kiểm tra frame orientation, flip flags và animation-specific flip.",
+      "recommended_action": "Chỉ flip đúng một lần; không đồng thời lật ảnh và đặt flag nếu làm double flip.",
+      "confidence": "high",
+      "sources": [
+        "https://github.com/FunkinCrew/Funkin/blob/main/source/funkin/data/character/CharacterData.hx"
+      ]
+    },
+    {
+      "id": "char-sing-animations",
+      "area": "Character & Atlas",
+      "rule": "SingLEFT/DOWN/UP/RIGHT và naming thực tế phải được resolve; tên thiếu khiến nhân vật không phản ứng với nốt.",
+      "keywords": [
+        "singLEFT",
+        "singDOWN",
+        "singUP",
+        "singRIGHT",
+        "animation"
+      ],
+      "symptom": "Đánh nốt nhưng nhân vật không hát",
+      "check": "So sánh note direction/lane với animation names.",
+      "recommended_action": "Map lane → animation direction theo character source; kiểm tra alternate suffix.",
+      "confidence": "high",
+      "sources": [
+        "https://github.com/FunkinCrew/Funkin/blob/main/source/funkin/data/character/CharacterData.hx"
+      ]
+    },
+    {
+      "id": "char-sustain-sing-time",
+      "area": "Character & Atlas",
+      "rule": "singTime/hold behavior ảnh hưởng thời gian giữ pose; sai giá trị tạo idle quá sớm hoặc pose treo quá lâu.",
+      "keywords": [
+        "singTime",
+        "hold",
+        "animation",
+        "sustain"
+      ],
+      "symptom": "Nhân vật đứng idle giữa nốt hoặc giữ pose quá lâu",
+      "check": "So sánh singTime, BPM, note hold duration và callback.",
+      "recommended_action": "Dùng giá trị có nguồn; thử với short notes và long notes trong runtime.",
+      "confidence": "high",
+      "sources": [
+        "https://github.com/FunkinCrew/Funkin/blob/main/source/funkin/data/character/CharacterData.hx"
+      ]
+    },
+    {
+      "id": "char-dance-every",
+      "area": "Character & Atlas",
+      "rule": "danceEvery là nhịp tự nhảy/idle của character trong schema được tài liệu hóa; không dùng để đổi note direction.",
+      "keywords": [
+        "danceEvery",
+        "idle",
+        "beat",
+        "dance"
+      ],
+      "symptom": "GF nhảy sai nhịp",
+      "check": "Kiểm tra beat interval và có script điều khiển dance chồng lặp không.",
+      "recommended_action": "Giữ tần suất đúng; nếu Psych Set GF Speed thay đổi runtime thì cần script riêng.",
+      "confidence": "high",
+      "sources": [
+        "https://github.com/FunkinCrew/Funkin/blob/main/source/funkin/data/character/CharacterData.hx"
+      ]
+    },
+    {
+      "id": "char-pixel-antialias",
+      "area": "Character & Atlas",
+      "rule": "Pixel characters có cờ pixel/antialias riêng; scale không thay thế thiết lập lọc texture.",
+      "keywords": [
+        "isPixel",
+        "antialias",
+        "pixel",
+        "art"
+      ],
+      "symptom": "Pixel art bị mờ hoặc viền răng cưa",
+      "check": "So sánh source pixel mode và target flags.",
+      "recommended_action": "Bảo toàn isPixel/antialias theo schema target.",
+      "confidence": "high",
+      "sources": [
+        "https://github.com/FunkinCrew/Funkin/blob/main/source/funkin/data/character/CharacterData.hx"
+      ]
+    },
+    {
+      "id": "char-health-icon",
+      "area": "Character & Atlas",
+      "rule": "Health icon là tài nguyên riêng; chuyển character sprite không tự đảm bảo icon trên health bar được đóng gói.",
+      "keywords": [
+        "healthIcon",
+        "icon",
+        "health",
+        "bar"
+      ],
+      "symptom": "Icon thanh máu mất hoặc sai",
+      "check": "Kiểm tra healthIcon ID, asset và animation/format icon.",
+      "recommended_action": "Chép đúng icon asset, mapping ID và xác minh trong HUD.",
+      "confidence": "high",
+      "sources": [
+        "https://github.com/FunkinCrew/Funkin/blob/main/source/funkin/data/character/CharacterData.hx"
+      ]
+    },
+    {
+      "id": "char-death-data",
+      "area": "Character & Atlas",
+      "rule": "Death animations/sounds có thể được cấu hình riêng; đừng kết luận nhân vật hoàn chỉnh chỉ vì idle/sing load được.",
+      "keywords": [
+        "death",
+        "animation",
+        "death",
+        "data"
+      ],
+      "symptom": "Game crash hoặc không có animation chết",
+      "check": "Kiểm tra death metadata và mọi asset được tham chiếu.",
+      "recommended_action": "Giữ death data chỉ khi các assets đầy đủ và schema đích chấp nhận.",
+      "confidence": "high",
+      "sources": [
+        "https://github.com/FunkinCrew/Funkin/blob/main/source/funkin/data/character/CharacterData.hx"
+      ]
+    },
+    {
+      "id": "char-schema-version",
+      "area": "Character & Atlas",
+      "rule": "Schema CharacterData trên main hiện tại không chứng minh tất cả field tồn tại trong FNF 0.8.8; kiểm tra bản APK/target assets trước khi ghi field mới.",
+      "keywords": [
+        "character",
+        "schema",
+        "version",
+        "0.8.8"
+      ],
+      "symptom": "JSON có field lạ hoặc game bỏ qua",
+      "check": "So sánh schema target và version thực trong source/game build.",
+      "recommended_action": "Gắn nhãn field chưa xác minh; không tự nâng schema chỉ để hết cảnh báo.",
+      "confidence": "high",
+      "sources": [
+        "https://github.com/FunkinCrew/Funkin/blob/main/source/funkin/data/character/CharacterData.hx"
+      ]
+    },
+    {
+      "id": "char-preview-not-runtime",
+      "area": "Character & Atlas",
+      "rule": "Canvas preview chỉ là xấp xỉ; không tái hiện camera, animation timing, atlas parser và pixel-perfect transform của engine.",
+      "keywords": [
+        "preview",
+        "canvas",
+        "position",
+        "mismatch",
+        "runtime"
+      ],
+      "symptom": "Preview đúng nhưng game chạy sai vị trí",
+      "check": "So sánh frame/anchor thực và log runtime.",
+      "recommended_action": "Dùng preview để căn thô; runtime validation là tiêu chuẩn cuối.",
+      "confidence": "high",
+      "sources": [
+        "https://funkincrew.github.io/funkin-modding-docs/03-custom-characters/03-02-using-a-character-in-a-song.html"
+      ]
+    },
+    {
+      "id": "char-frame-geometry",
+      "area": "Character & Atlas",
+      "rule": "Tính anchor từ frame geometry đúng animation/idle frame và scale; không dùng toàn bộ PNG atlas dimensions như sprite bounds.",
+      "keywords": [
+        "frame",
+        "geometry",
+        "bounding",
+        "box",
+        "idle",
+        "frame"
+      ],
+      "symptom": "Nhân vật bị lệch dù tọa độ stage đúng",
+      "check": "Đọc rect/frame của idle atlas và source origin.",
+      "recommended_action": "Tính từ sprite frame, không phải texture sheet; nếu thiếu geometry thì yêu cầu căn tay.",
+      "confidence": "high",
+      "sources": [
+        "https://github.com/FunkinCrew/Funkin/blob/main/source/funkin/data/character/CharacterData.hx"
+      ]
+    },
+    {
+      "id": "char-animation-prefix-case",
+      "area": "Character & Atlas",
+      "rule": "Prefix animation trong XML/TXT/JSON có thể phân biệt hoa thường; đừng tự lower-case mọi prefix.",
+      "keywords": [
+        "animation",
+        "prefix",
+        "case",
+        "sensitive"
+      ],
+      "symptom": "Một animation không được tìm thấy",
+      "check": "So sánh literal prefix giữa character JSON và atlas.",
+      "recommended_action": "Giữ nguyên case, chỉ normalize nếu atlas parser xác nhận không phân biệt.",
+      "confidence": "high",
+      "sources": [
+        "https://github.com/FunkinCrew/Funkin/blob/main/source/funkin/data/character/CharacterData.hx"
+      ]
+    },
+    {
+      "id": "char-atlas-frame-duplicates",
+      "area": "Character & Atlas",
+      "rule": "Tên frame trùng nhau giữa atlas có thể khiến frame bị resolve nhầm; cần theo dõi atlas nguồn cho mỗi animation.",
+      "keywords": [
+        "duplicate",
+        "frame",
+        "names",
+        "atlas"
+      ],
+      "symptom": "Animation trộn frame từ atlas khác",
+      "check": "Kiểm tra collisions ở frame names theo atlas.",
+      "recommended_action": "Namespace frame keys theo atlas và báo collision trước export.",
+      "confidence": "high",
+      "sources": [
+        "https://github.com/FunkinCrew/Funkin/blob/main/source/funkin/data/character/CharacterData.hx"
+      ]
+    }
+  ]
+}

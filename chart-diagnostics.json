@@ -1,0 +1,517 @@
+{
+  "schema": "fnf-ai-knowledge-pack/1.1",
+  "id": "chart-diagnostics",
+  "name": "Chart & nốt dài",
+  "version": "6.0.0",
+  "target": "FNF V-Slice 0.8.8",
+  "scope": "Curated FNF conversion knowledge. Version-sensitive fields are marked and must be checked against the exact V-Slice 0.8.8 build.",
+  "rules": [
+    {
+      "id": "chart-root-wrapper",
+      "area": "Chart Psych → V-Slice",
+      "rule": "Nhận diện chart có object gốc hoặc object song lồng nhau; tìm phần chart thực sự trước khi đọc notes.",
+      "keywords": [
+        "chart",
+        "json",
+        "song",
+        "root",
+        "nested"
+      ],
+      "symptom": "Không thấy notes dù tệp JSON hợp lệ",
+      "check": "Kiểm tra keys ở root và root.song.",
+      "recommended_action": "Chuẩn hóa thành một đối tượng chart nội bộ, giữ nguyên bản gốc trong báo cáo.",
+      "confidence": "high",
+      "sources": [
+        "https://funkincrew.github.io/funkin-modding-docs/02-custom-songs-and-custom-levels/02-01-creating-a-chart.html"
+      ]
+    },
+    {
+      "id": "chart-difficulty-files",
+      "area": "Chart Psych → V-Slice",
+      "rule": "Psych mod có thể lưu độ khó trong một tệp gộp hoặc nhiều tệp theo thư mục; không mặc định chỉ có một đường dẫn.",
+      "keywords": [
+        "difficulty",
+        "json",
+        "chart",
+        "path"
+      ],
+      "symptom": "Thiếu độ khó sau khi chuyển",
+      "check": "Liệt kê toàn bộ JSON dưới data và đối chiếu song ID/độ khó.",
+      "recommended_action": "Lập manifest chart theo song + difficulty trước khi xuất.",
+      "confidence": "high",
+      "sources": [
+        "https://funkincrew.github.io/funkin-modding-docs/02-custom-songs-and-custom-levels/02-01-creating-a-chart.html"
+      ]
+    },
+    {
+      "id": "chart-id-normalization",
+      "area": "Chart Psych → V-Slice",
+      "rule": "Song ID dùng trong folder, metadata, chart và audio phải nhất quán sau khi chuẩn hóa chữ thường/ký tự đặc biệt.",
+      "keywords": [
+        "song",
+        "id",
+        "normalize",
+        "naming"
+      ],
+      "symptom": "Game không tìm thấy chart hoặc audio",
+      "check": "So sánh ID ở mọi đường dẫn và trường metadata.",
+      "recommended_action": "Chọn một ID nội bộ ổn định rồi cập nhật tham chiếu đồng bộ; tránh đổi display name.",
+      "confidence": "high",
+      "sources": [
+        "https://github.com/FunkinCrew/Funkin/blob/main/docs/FNFC-SPEC.md",
+        "https://funkincrew.github.io/funkin-modding-docs/02-custom-songs-and-custom-levels/02-02-adding-the-custom-song.html"
+      ]
+    },
+    {
+      "id": "chart-timestamp-units",
+      "area": "Chart Psych → V-Slice",
+      "rule": "Không tự giả định timestamp nguồn là milliseconds hay seconds; kiểm tra phiên bản/định dạng chart và quan hệ với thời lượng audio.",
+      "keywords": [
+        "timestamp",
+        "ms",
+        "seconds",
+        "note",
+        "time"
+      ],
+      "symptom": "Nốt lệch toàn bài hoặc sai tốc độ",
+      "check": "Thống kê delta thời gian, giá trị lớn nhất và đối chiếu audio duration.",
+      "recommended_action": "Chỉ đổi đơn vị khi xác định chắc chắn định dạng nguồn; ghi phép đổi trong conversion report.",
+      "confidence": "high",
+      "sources": [
+        "https://github.com/FunkinCrew/Funkin/blob/main/docs/FNFC-SPEC.md"
+      ]
+    },
+    {
+      "id": "chart-note-order",
+      "area": "Chart Psych → V-Slice",
+      "rule": "Chart có thể có nốt không sắp xếp đúng thời gian; kiểm tra thứ tự và không làm mất nốt trùng timestamp.",
+      "keywords": [
+        "note",
+        "order",
+        "sort",
+        "duplicate",
+        "timestamp"
+      ],
+      "symptom": "Nốt bị đảo hoặc cùng thời điểm biến mất",
+      "check": "So sánh số lượng, timestamp và lane trước/sau.",
+      "recommended_action": "Sắp xếp ổn định theo thời gian nhưng giữ mọi nốt đồng thời.",
+      "confidence": "high",
+      "sources": [
+        "https://github.com/FunkinCrew/Funkin/blob/main/docs/FNFC-SPEC.md"
+      ]
+    },
+    {
+      "id": "chart-sustain-duration",
+      "area": "Chart Psych → V-Slice",
+      "rule": "Nốt dài phải giữ thời lượng/end-time hoặc biểu diễn sustain tương đương; không chỉ chuyển phần đầu nốt.",
+      "keywords": [
+        "sustain",
+        "hold",
+        "hold",
+        "note",
+        "length",
+        "endTime"
+      ],
+      "symptom": "Nốt dài đứng hình rồi biến mất hoặc bị cắt",
+      "check": "So sánh head, tail, độ dài và số tick sustain theo chart nguồn.",
+      "recommended_action": "Tạo biểu diễn sustain của target từ thời lượng nguồn đã xác minh; không rút ngắn mặc định.",
+      "confidence": "high",
+      "sources": [
+        "https://github.com/FunkinCrew/Funkin/blob/main/docs/FNFC-SPEC.md",
+        "https://funkincrew.github.io/funkin-modding-docs/02-custom-songs-and-custom-levels/02-01-creating-a-chart.html"
+      ]
+    },
+    {
+      "id": "chart-lane-mapping",
+      "area": "Chart Psych → V-Slice",
+      "rule": "Lane count và thứ tự strumline của Psych phải được ánh xạ rõ ràng; không mặc định mọi chart đều 4K hoặc cùng thứ tự.",
+      "keywords": [
+        "lane",
+        "keyCount",
+        "strumline",
+        "key",
+        "count"
+      ],
+      "symptom": "Nốt nằm sai cột hoặc số lane tăng/giảm",
+      "check": "Đọc lane lớn nhất, key count và cấu hình note type.",
+      "recommended_action": "Dùng bảng ánh xạ tường minh theo chart; nếu vượt cấu hình hỗ trợ thì báo lỗi thay vì modulo lane.",
+      "confidence": "high",
+      "sources": [
+        "https://github.com/FunkinCrew/Funkin/blob/main/docs/FNFC-SPEC.md"
+      ]
+    },
+    {
+      "id": "chart-player-side",
+      "area": "Chart Psych → V-Slice",
+      "rule": "Không suy ra phe người chơi chỉ từ màu hoặc lane index; đối chiếu section mustHitSection và cấu trúc chart.",
+      "keywords": [
+        "mustHitSection",
+        "player",
+        "opponent",
+        "strumline",
+        "side"
+      ],
+      "symptom": "Nốt của đối thủ chuyển sang phía người chơi",
+      "check": "Đếm lane theo section và đối chiếu với hướng mũi tên.",
+      "recommended_action": "Ánh xạ từng section/strumline, bảo toàn phe của nốt và ghi số lượng theo phe.",
+      "confidence": "high",
+      "sources": [
+        "https://funkincrew.github.io/funkin-modding-docs/02-custom-songs-and-custom-levels/02-01-creating-a-chart.html"
+      ]
+    },
+    {
+      "id": "chart-bpm-changes",
+      "area": "Chart Psych → V-Slice",
+      "rule": "BPM thay đổi cần được giữ thành timeline có thời điểm hiệu lực; không áp một BPM duy nhất cho cả bài nếu nguồn có thay đổi.",
+      "keywords": [
+        "bpm",
+        "changes",
+        "tempo",
+        "timeChanges"
+      ],
+      "symptom": "Nốt sau đoạn đổi nhịp bị lệch beat",
+      "check": "So sánh BPM section, thời điểm đổi và beat mapping.",
+      "recommended_action": "Tạo timeChanges đúng thứ tự, bắt đầu bằng entry hợp lệ; xác nhận đơn vị thời gian theo target.",
+      "confidence": "high",
+      "sources": [
+        "https://github.com/FunkinCrew/Funkin/blob/main/docs/FNFC-SPEC.md"
+      ]
+    },
+    {
+      "id": "chart-negative-bpm",
+      "area": "Chart Psych → V-Slice",
+      "rule": "BPM phải là số hữu hạn và dương; giá trị null, NaN, 0 hoặc âm khiến tính beat/time không đáng tin.",
+      "keywords": [
+        "bpm",
+        "zero",
+        "negative",
+        "NaN"
+      ],
+      "symptom": "Nốt bị lệch hoặc crash khi tải chart",
+      "check": "Kiểm tra mọi BPM trong metadata/section.",
+      "recommended_action": "Dừng chuyển tự động và yêu cầu xác minh BPM thay vì tự gán số tùy ý.",
+      "confidence": "high",
+      "sources": [
+        "https://github.com/FunkinCrew/Funkin/blob/main/docs/FNFC-SPEC.md"
+      ]
+    },
+    {
+      "id": "chart-offset",
+      "area": "Chart Psych → V-Slice",
+      "rule": "Offset âm/dương của bài và offset âm thanh không nên bị cộng hai lần; xác định rõ nguồn của từng offset.",
+      "keywords": [
+        "song",
+        "offset",
+        "audio",
+        "offset"
+      ],
+      "symptom": "Nhạc và nốt đồng bộ sai cố định",
+      "check": "Đối chiếu audio start, metadata và chart offsets trước/sau.",
+      "recommended_action": "Chỉ áp một lần theo schema target đã xác minh; thêm test có offset âm và dương.",
+      "confidence": "high",
+      "sources": [
+        "https://github.com/FunkinCrew/Funkin/blob/main/docs/FNFC-SPEC.md"
+      ]
+    },
+    {
+      "id": "chart-empty-difficulty",
+      "area": "Chart Psych → V-Slice",
+      "rule": "Difficulty được khai báo trong metadata phải tồn tại trong chart; tránh đăng ký mức khó rỗng hoặc thiếu file.",
+      "keywords": [
+        "empty",
+        "difficulty",
+        "chart",
+        "missing"
+      ],
+      "symptom": "Bài hiện mức khó nhưng mở không được",
+      "check": "Đối chiếu danh sách difficulties với chart data.",
+      "recommended_action": "Chỉ đăng ký difficulty thực sự có chart; giữ bản ghi thiếu trong báo cáo.",
+      "confidence": "high",
+      "sources": [
+        "https://github.com/FunkinCrew/Funkin/blob/main/docs/FNFC-SPEC.md"
+      ]
+    },
+    {
+      "id": "chart-duplicate-difficulty",
+      "area": "Chart Psych → V-Slice",
+      "rule": "Hai tệp cùng map về một difficulty ID là xung đột; không âm thầm ghi đè theo thứ tự ZIP.",
+      "keywords": [
+        "duplicate",
+        "difficulty",
+        "id",
+        "overwrite"
+      ],
+      "symptom": "Một độ khó bị thay bằng chart khác",
+      "check": "Chuẩn hóa tên difficulty và tìm ID trùng.",
+      "recommended_action": "Yêu cầu quy tắc chọn nguồn, lưu cả hai bản trong báo cáo xung đột.",
+      "confidence": "high",
+      "sources": [
+        "https://funkincrew.github.io/funkin-modding-docs/02-custom-songs-and-custom-levels/02-01-creating-a-chart.html"
+      ]
+    },
+    {
+      "id": "chart-custom-note-types",
+      "area": "Chart Psych → V-Slice",
+      "rule": "Custom note type có thể đổi logic gameplay, damage, hit window hoặc animation; đổi tên note không tái tạo được hành vi.",
+      "keywords": [
+        "custom",
+        "note",
+        "type",
+        "hurt",
+        "note",
+        "poison",
+        "gameplay"
+      ],
+      "symptom": "Nốt đặc biệt thành nốt thường hoặc mất cơ chế",
+      "check": "Liệt kê tên note type và script tham chiếu.",
+      "recommended_action": "Giữ note metadata nếu schema hỗ trợ; gắn nhãn cần viết gameplay riêng và không tuyên bố tương đương.",
+      "confidence": "high",
+      "sources": [
+        "https://github.com/ShadowMario/FNF-PsychEngine/wiki/Lua-Script-API"
+      ]
+    },
+    {
+      "id": "chart-events-separation",
+      "area": "Chart Psych → V-Slice",
+      "rule": "Events có thể nằm riêng hoặc nhúng trong cấu trúc chart; cần quét cả hai nguồn để tránh mất event.",
+      "keywords": [
+        "chart",
+        "events",
+        "event",
+        "notes"
+      ],
+      "symptom": "Mất camera/event sau chuyển",
+      "check": "Tìm event keys, section events và tệp event riêng.",
+      "recommended_action": "Chuẩn hóa event vào danh sách có timestamp/params, rồi ánh xạ theo matrix.",
+      "confidence": "high",
+      "sources": [
+        "https://github.com/FunkinCrew/Funkin/blob/main/docs/FNFC-SPEC.md",
+        "https://funkincrew.github.io/funkin-modding-docs/02-custom-songs-and-custom-levels/02-01-creating-a-chart.html"
+      ]
+    },
+    {
+      "id": "chart-event-time-order",
+      "area": "Chart Psych → V-Slice",
+      "rule": "Event cùng timestamp cần giữ thứ tự tương đối; không sort theo tên event hoặc gộp bản ghi giống nhau nếu chúng có tác dụng.",
+      "keywords": [
+        "same",
+        "timestamp",
+        "events",
+        "order"
+      ],
+      "symptom": "Camera/animation xảy ra sai trình tự",
+      "check": "So sánh chuỗi event cùng thời gian trước/sau.",
+      "recommended_action": "Dùng stable sort theo timestamp + source index.",
+      "confidence": "high",
+      "sources": [
+        "https://github.com/FunkinCrew/Funkin/blob/main/docs/FNFC-SPEC.md"
+      ]
+    },
+    {
+      "id": "chart-scroll-speed",
+      "area": "Chart Psych → V-Slice",
+      "rule": "Scroll speed là thuộc tính có thể khác theo difficulty hoặc event; kiểm tra giá trị mặc định và thay đổi giữa bài riêng biệt.",
+      "keywords": [
+        "scroll",
+        "speed",
+        "speed",
+        "change"
+      ],
+      "symptom": "Nốt chạy quá nhanh/chậm",
+      "check": "Đối chiếu chart difficulty speed và event Change Scroll Speed.",
+      "recommended_action": "Chuyển phần tĩnh nếu target hỗ trợ; event runtime đánh dấu cần xác minh/script.",
+      "confidence": "high",
+      "sources": [
+        "https://github.com/FunkinCrew/Funkin/blob/main/docs/FNFC-SPEC.md",
+        "https://github.com/ShadowMario/FNF-PsychEngine/wiki/Lua-Script-API"
+      ]
+    },
+    {
+      "id": "chart-split-sections",
+      "area": "Chart Psych → V-Slice",
+      "rule": "Cấu trúc section của Psych không nên được biến đổi bằng cách nối mảng mà không tính lại thời gian/beat.",
+      "keywords": [
+        "section",
+        "length",
+        "crochet",
+        "step",
+        "crochet"
+      ],
+      "symptom": "Beat/nốt lệch sau section",
+      "check": "Kiểm tra section length, BPM và mustHitSection.",
+      "recommended_action": "Chuyển sang timeline tuyệt đối bằng phép tính theo BPM đã xác nhận.",
+      "confidence": "high",
+      "sources": [
+        "https://funkincrew.github.io/funkin-modding-docs/02-custom-songs-and-custom-levels/02-01-creating-a-chart.html"
+      ]
+    },
+    {
+      "id": "chart-count-invariant",
+      "area": "Chart Psych → V-Slice",
+      "rule": "Tổng số nốt thường/sustain và tổng event phải được đối chiếu sau chuyển; mọi chênh lệch phải giải trình.",
+      "keywords": [
+        "note",
+        "count",
+        "invariant",
+        "notes",
+        "count"
+      ],
+      "symptom": "Bài chuyển xong nhưng thiếu nốt",
+      "check": "Lấy fingerprint count theo difficulty, lane, sustain, event.",
+      "recommended_action": "Fail validation nếu số lượng giảm mà không có quy tắc loại bỏ đã công khai.",
+      "confidence": "high",
+      "sources": [
+        "https://github.com/FunkinCrew/Funkin/blob/main/docs/FNFC-SPEC.md"
+      ]
+    },
+    {
+      "id": "chart-time-range",
+      "area": "Chart Psych → V-Slice",
+      "rule": "Timestamp âm hoặc vượt quá thời lượng audio là dấu hiệu cần kiểm tra, nhưng không tự động loại bỏ vì có thể là offset/cutscene design.",
+      "keywords": [
+        "timestamp",
+        "negative",
+        "outside",
+        "duration"
+      ],
+      "symptom": "Nốt xuất hiện trước nhạc hoặc sau đoạn kết",
+      "check": "Tạo danh sách ngoại lệ và so sánh offset/audio duration.",
+      "recommended_action": "Giữ dữ liệu và cảnh báo; chỉ sửa theo quyết định có căn cứ.",
+      "confidence": "high",
+      "sources": [
+        "https://github.com/FunkinCrew/Funkin/blob/main/docs/FNFC-SPEC.md"
+      ]
+    },
+    {
+      "id": "chart-json-numbers",
+      "area": "Chart Psych → V-Slice",
+      "rule": "JSON numeric fields phải là số hữu hạn; string số chỉ được chuyển khi parser xác nhận biểu diễn chuẩn.",
+      "keywords": [
+        "json",
+        "numeric",
+        "string",
+        "NaN",
+        "Infinity"
+      ],
+      "symptom": "JSON tạo ra không hợp lệ hoặc tính toán sai",
+      "check": "Validate type từng trường và Number.isFinite.",
+      "recommended_action": "Không parseFloat bừa bãi; ghi lỗi theo file path và JSON pointer.",
+      "confidence": "high",
+      "sources": [
+        "https://github.com/FunkinCrew/Funkin/blob/main/docs/FNFC-SPEC.md"
+      ]
+    },
+    {
+      "id": "chart-vocal-stems",
+      "area": "Chart Psych → V-Slice",
+      "rule": "Tên vocal stem phải khớp character/voice configuration của target; thiếu stem có thể gây im lặng hoặc voice không đồng bộ.",
+      "keywords": [
+        "Voices",
+        "vocals",
+        "stem",
+        "singer",
+        "suffix"
+      ],
+      "symptom": "Không nghe giọng nhân vật",
+      "check": "Liệt kê stem thực tế và ID nhân vật trong metadata.",
+      "recommended_action": "Tạo mapping audio ID → file tồn tại; không tạo stem giả bằng bản sao Inst.",
+      "confidence": "high",
+      "sources": [
+        "https://github.com/FunkinCrew/Funkin/blob/main/docs/FNFC-SPEC.md",
+        "https://funkincrew.github.io/funkin-modding-docs/02-custom-songs-and-custom-levels/02-02-adding-the-custom-song.html"
+      ]
+    },
+    {
+      "id": "chart-variation-independence",
+      "area": "Chart Psych → V-Slice",
+      "rule": "Mỗi variation có thể có chart/events/music khác; không gộp các remix vào một chart chung.",
+      "keywords": [
+        "variation",
+        "remix",
+        "alternate",
+        "chart"
+      ],
+      "symptom": "Remix dùng nhạc hoặc event của bản gốc",
+      "check": "Đọc songVariations và cặp metadata/chart theo variation ID.",
+      "recommended_action": "Xuất đủ metadata-<variation> và chart-<variation> khi nguồn có.",
+      "confidence": "high",
+      "sources": [
+        "https://funkincrew.github.io/funkin-modding-docs/02-custom-songs-and-custom-levels/02-04-what-are-variations.html",
+        "https://funkincrew.github.io/funkin-modding-docs/02-custom-songs-and-custom-levels/02-05-adding-variations-to-existing-songs.html"
+      ]
+    },
+    {
+      "id": "chart-freeplay-registration",
+      "area": "Chart Psych → V-Slice",
+      "rule": "Tệp chart hợp lệ chưa đủ để menu xuất hiện; kiểm tra metadata level/story và quan hệ đăng ký bài.",
+      "keywords": [
+        "song",
+        "missing",
+        "freeplay",
+        "not",
+        "visible",
+        "menu"
+      ],
+      "symptom": "Bài không hiện trong Freeplay/Story Mode",
+      "check": "Kiểm tra metadata, level/week data và manifest mod.",
+      "recommended_action": "Tạo/patch đăng ký theo tài liệu và thử trên đúng bản game.",
+      "confidence": "high",
+      "sources": [
+        "https://funkincrew.github.io/funkin-modding-docs/02-custom-songs-and-custom-levels/02-02-adding-the-custom-song.html"
+      ]
+    },
+    {
+      "id": "chart-source-version",
+      "area": "Chart Psych → V-Slice",
+      "rule": "Psych builds có thể thay đổi field hoặc event; nhận diện build nguồn qua mod metadata và mẫu JSON.",
+      "keywords": [
+        "psych",
+        "version",
+        "legacy",
+        "build"
+      ],
+      "symptom": "Parser đọc sai chart dù JSON hợp lệ",
+      "check": "Lưu engine/build guess và evidence từ fields hiện diện.",
+      "recommended_action": "Dùng profile theo phiên bản; nếu chưa xác định thì bật cautious mode.",
+      "confidence": "high",
+      "sources": [
+        "https://github.com/ShadowMario/FNF-PsychEngine/wiki/Lua-Script-API"
+      ]
+    },
+    {
+      "id": "chart-deterministic-output",
+      "area": "Chart Psych → V-Slice",
+      "rule": "Chuyển cùng một ZIP với cùng lựa chọn phải cho cùng file mapping/nội dung, trừ timestamp ZIP.",
+      "keywords": [
+        "deterministic",
+        "conversion",
+        "reproducible"
+      ],
+      "symptom": "Lỗi khó tái tạo giữa các lần chạy",
+      "check": "So sánh conversion report, file list và JSON normalized.",
+      "recommended_action": "Giữ order sort cố định và không phụ thuộc thứ tự entry trong ZIP.",
+      "confidence": "high",
+      "sources": [
+        "https://github.com/FunkinCrew/Funkin/blob/main/docs/FNFC-SPEC.md"
+      ]
+    },
+    {
+      "id": "chart-no-silent-loss",
+      "area": "Chart Psych → V-Slice",
+      "rule": "Không tự loại field chưa biết; giữ trong report, hoặc đưa vào unknownFields sidecar nếu schema đích không nhận.",
+      "keywords": [
+        "unknown",
+        "chart",
+        "fields",
+        "dropped"
+      ],
+      "symptom": "Mất mod-specific metadata",
+      "check": "Diff key tree nguồn/đích.",
+      "recommended_action": "Tạo loss ledger với field, source path, reason và manual action.",
+      "confidence": "high",
+      "sources": [
+        "https://github.com/FunkinCrew/Funkin/blob/main/docs/FNFC-SPEC.md"
+      ]
+    }
+  ]
+}

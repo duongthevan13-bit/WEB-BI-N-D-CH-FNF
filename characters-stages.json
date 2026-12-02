@@ -1,0 +1,24 @@
+{
+  "schema": "fnf-ai-knowledge-pack/1.0",
+  "id": "characters-stages",
+  "name": "Nhân vật & Stage",
+  "version": "6.0.0",
+  "target": "FNF V-Slice 0.8.8",
+  "rules": [
+    {
+      "id": "character-binding",
+      "area": "Character IDs",
+      "rule": "Song metadata playData.characters có thể tham chiếu player, girlfriend và opponent; các ID phải trỏ tới character data hợp lệ."
+    },
+    {
+      "id": "stage-binding",
+      "area": "Stage ID",
+      "rule": "Song metadata playData.stage tham chiếu ID của stage; kiểm tra ID đó tồn tại trong dữ liệu stages của mod."
+    },
+    {
+      "id": "feet-anchor-independent",
+      "area": "Position",
+      "rule": "Giữ riêng stage feet position, characterOrigin, animation offsets và cameraOffsets; không cộng trừ lẫn các hệ tọa độ."
+    }
+  ]
+}

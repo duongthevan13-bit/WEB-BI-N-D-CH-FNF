@@ -1,0 +1,380 @@
+{
+  "schema": "fnf-ai-knowledge-pack/1.1",
+  "id": "stage-position-calibration",
+  "name": "Stage & căn vị trí",
+  "version": "6.0.0",
+  "target": "FNF V-Slice 0.8.8",
+  "scope": "Curated FNF conversion knowledge. Version-sensitive fields are marked and must be checked against the exact V-Slice 0.8.8 build.",
+  "rules": [
+    {
+      "id": "stage-data-location",
+      "area": "Stage & Position",
+      "rule": "Stage JSON của V-Slice nằm trong data/stages; stage ID trong song metadata phải resolve tới file/registry tương ứng.",
+      "keywords": [
+        "data/stages",
+        "stage",
+        "id"
+      ],
+      "symptom": "Song luôn dùng stage mặc định",
+      "check": "Đối chiếu stage ID và data/stages path.",
+      "recommended_action": "Tạo tệp theo internal ID và test stage selection qua chart metadata.",
+      "confidence": "high",
+      "sources": [
+        "https://funkincrew.github.io/funkin-modding-docs/04-custom-stages/04-01-creating-a-stage.html",
+        "https://funkincrew.github.io/funkin-modding-docs/04-custom-stages/04-02-using-a-stage-in-a-song.html"
+      ]
+    },
+    {
+      "id": "stage-prop-unique-name",
+      "area": "Stage & Position",
+      "rule": "Tên prop nên duy nhất để script lookup không lấy nhầm đối tượng; duplicate names là collision cần cảnh báo.",
+      "keywords": [
+        "stage",
+        "prop",
+        "name",
+        "duplicate"
+      ],
+      "symptom": "Script điều khiển nhầm prop",
+      "check": "Tìm tên prop trùng trong props array.",
+      "recommended_action": "Đổi internal prop ID và cập nhật reference script.",
+      "confidence": "high",
+      "sources": [
+        "https://funkincrew.github.io/funkin-modding-docs/04-custom-stages/04-01-creating-a-stage.html"
+      ]
+    },
+    {
+      "id": "stage-zindex-order",
+      "area": "Stage & Position",
+      "rule": "zIndex quyết định lớp trước/sau; cần giữ thứ tự tương đối của nền, props và nhân vật khi chuyển.",
+      "keywords": [
+        "zIndex",
+        "layer",
+        "depth"
+      ],
+      "symptom": "Nhân vật bị nền che hoặc props nổi sai",
+      "check": "Sắp xếp props/characters theo zIndex và quan sát scene.",
+      "recommended_action": "Giữ quan hệ trước/sau, không áp dụng sort nếu engine có semantics khác đã xác minh.",
+      "confidence": "high",
+      "sources": [
+        "https://funkincrew.github.io/funkin-modding-docs/04-custom-stages/04-01-creating-a-stage.html"
+      ]
+    },
+    {
+      "id": "stage-scroll-factor",
+      "area": "Stage & Position",
+      "rule": "scroll factor điều khiển parallax tương đối với camera; [0,0] đứng yên, [1,1] đi cùng camera theo tài liệu hiện tại.",
+      "keywords": [
+        "scroll",
+        "factor",
+        "parallax"
+      ],
+      "symptom": "Nền trôi sai tốc độ khi camera di chuyển",
+      "check": "Kiểm tra scroll của từng prop.",
+      "recommended_action": "Giữ vector X/Y riêng; đừng thay toàn bộ bằng [1,1].",
+      "confidence": "high",
+      "sources": [
+        "https://funkincrew.github.io/funkin-modding-docs/04-custom-stages/04-01-creating-a-stage.html"
+      ]
+    },
+    {
+      "id": "stage-alpha-range",
+      "area": "Stage & Position",
+      "rule": "alpha nên hữu hạn trong miền mong đợi 0..1; giá trị thấp có thể làm prop gần như vô hình.",
+      "keywords": [
+        "alpha",
+        "opacity",
+        "transparent",
+        "prop"
+      ],
+      "symptom": "Nền hoặc prop biến mất",
+      "check": "Kiểm tra alpha null, NaN, 0 và giá trị ngoài range.",
+      "recommended_action": "Giữ alpha nguồn hợp lệ; cảnh báo nếu target cần clamp.",
+      "confidence": "high",
+      "sources": [
+        "https://funkincrew.github.io/funkin-modding-docs/04-custom-stages/04-01-creating-a-stage.html"
+      ]
+    },
+    {
+      "id": "stage-scale-pair",
+      "area": "Stage & Position",
+      "rule": "position/scale/scroll vector cần đúng chiều dài 2 và số hữu hạn; scalar có thể được parser chấp nhận riêng theo schema.",
+      "keywords": [
+        "stage",
+        "scale",
+        "position",
+        "vector",
+        "x",
+        "y"
+      ],
+      "symptom": "Prop lệch hoặc không scale",
+      "check": "Validate từng thành phần vector.",
+      "recommended_action": "Không tự thay vector thiếu trục bằng số đoán; ghi warning và fallback được tài liệu hóa.",
+      "confidence": "high",
+      "sources": [
+        "https://funkincrew.github.io/funkin-modding-docs/04-custom-stages/04-01-creating-a-stage.html"
+      ]
+    },
+    {
+      "id": "stage-camera-zoom",
+      "area": "Stage & Position",
+      "rule": "cameraZoom ảnh hưởng zoom mặc định toàn stage; thay đổi nó không sửa vị trí character.",
+      "keywords": [
+        "cameraZoom",
+        "stage",
+        "zoom"
+      ],
+      "symptom": "Scene phóng to/thu nhỏ khác bản gốc",
+      "check": "So sánh cameraZoom nguồn/đích và zoom event.",
+      "recommended_action": "Chuyển giá trị stage zoom riêng, kiểm tra camera tween độc lập.",
+      "confidence": "high",
+      "sources": [
+        "https://funkincrew.github.io/funkin-modding-docs/04-custom-stages/04-01-creating-a-stage.html"
+      ]
+    },
+    {
+      "id": "stage-character-roles",
+      "area": "Stage & Position",
+      "rule": "Stage character keys bf/dad/gf có vai trò cố định trong schema; mapping Psych opponent/player/gf phải nhất quán.",
+      "keywords": [
+        "bf",
+        "dad",
+        "gf",
+        "character",
+        "position",
+        "mapping"
+      ],
+      "symptom": "BF/Dad/GF đổi chỗ",
+      "check": "Kiểm tra role mapping giữa chart và stage.",
+      "recommended_action": "Map Psych boyfriend→bf, opponent→dad, girlfriend→gf khi xác nhận đúng cấu trúc nguồn.",
+      "confidence": "high",
+      "sources": [
+        "https://funkincrew.github.io/funkin-modding-docs/04-custom-stages/04-01-creating-a-stage.html"
+      ]
+    },
+    {
+      "id": "stage-feet-anchor",
+      "area": "Stage & Position",
+      "rule": "V-Slice stage character position được dùng như điểm đặt nhân vật theo quy tắc engine; converter phải tính characterOrigin từ frame geometry.",
+      "keywords": [
+        "feet",
+        "anchor",
+        "characterOrigin",
+        "position"
+      ],
+      "symptom": "Nhân vật cùng tọa độ nhưng chân không chạm đất",
+      "check": "Xác định frame bounds, origin và scale.",
+      "recommended_action": "Dùng feet anchor = vị trí chân; runtime trừ characterOrigin; không cộng offsets lần hai.",
+      "confidence": "high",
+      "sources": [
+        "https://funkincrew.github.io/funkin-modding-docs/04-custom-stages/04-01-creating-a-stage.html"
+      ]
+    },
+    {
+      "id": "stage-missing-geometry",
+      "area": "Stage & Position",
+      "rule": "Nếu không có atlas frame geometry, không thể tính pixel-perfect feet anchor đáng tin.",
+      "keywords": [
+        "missing",
+        "geometry",
+        "origin",
+        "anchor"
+      ],
+      "symptom": "Nhân vật căn bằng ước lượng bị lệch",
+      "check": "Kiểm tra companion atlas có parse được không.",
+      "recommended_action": "Không ghi số đoán; đánh dấu manual calibration.",
+      "confidence": "high",
+      "sources": [
+        "https://funkincrew.github.io/funkin-modding-docs/04-custom-stages/04-01-creating-a-stage.html"
+      ]
+    },
+    {
+      "id": "stage-camera-offset-separation",
+      "area": "Stage & Position",
+      "rule": "Stage character cameraOffsets điều chỉnh camera focus; chúng cần độc lập với position, character offsets và animation offsets.",
+      "keywords": [
+        "cameraOffsets",
+        "separate",
+        "position",
+        "offset"
+      ],
+      "symptom": "Đúng chân nhưng sai camera khi focus",
+      "check": "So sánh dữ liệu camera focus theo role.",
+      "recommended_action": "Chỉ chỉnh cameraOffsets sau khi anchor/sprite đã đúng.",
+      "confidence": "high",
+      "sources": [
+        "https://funkincrew.github.io/funkin-modding-docs/04-custom-stages/04-01-creating-a-stage.html"
+      ]
+    },
+    {
+      "id": "stage-scene-coordinate-system",
+      "area": "Stage & Position",
+      "rule": "Psych và V-Slice có thể biểu diễn vị trí trong hệ tọa độ khác nhau; không copy x/y trực tiếp nếu transform khác.",
+      "keywords": [
+        "coordinate",
+        "system",
+        "transform",
+        "psych",
+        "vslice"
+      ],
+      "symptom": "Tất cả nhân vật/props cùng bị lệch",
+      "check": "Xác định stage dimensions, source origin và target stage anchor.",
+      "recommended_action": "Viết phép transform có test bằng ít nhất 2 điểm chuẩn.",
+      "confidence": "high",
+      "sources": [
+        "https://funkincrew.github.io/funkin-modding-docs/04-custom-stages/04-01-creating-a-stage.html"
+      ]
+    },
+    {
+      "id": "stage-world-scale",
+      "area": "Stage & Position",
+      "rule": "Scale stage prop, character scale và display scale là những lớp transform khác nhau; cộng/gộp tùy tiện gây sai kích thước.",
+      "keywords": [
+        "world",
+        "scale",
+        "display",
+        "scale",
+        "character",
+        "scale"
+      ],
+      "symptom": "Nền và nhân vật tỷ lệ sai nhau",
+      "check": "Ghi scale nguồn/đích theo từng đối tượng.",
+      "recommended_action": "Giữ scale từng lớp và chỉ hợp nhất khi toán học transform đã kiểm chứng.",
+      "confidence": "high",
+      "sources": [
+        "https://funkincrew.github.io/funkin-modding-docs/04-custom-stages/04-01-creating-a-stage.html"
+      ]
+    },
+    {
+      "id": "stage-hidden-assets",
+      "area": "Stage & Position",
+      "rule": "Một prop alpha=0 hoặc offscreen vẫn có thể được script điều khiển; không xóa chỉ vì không thấy trong preview.",
+      "keywords": [
+        "hidden",
+        "prop",
+        "alpha",
+        "zero",
+        "offscreen"
+      ],
+      "symptom": "Một cảnh cutscene mất object",
+      "check": "Kiểm tra script references và animation.",
+      "recommended_action": "Bảo toàn prop có reference; đánh dấu unused chỉ khi chứng minh được không dùng.",
+      "confidence": "high",
+      "sources": [
+        "https://funkincrew.github.io/funkin-modding-docs/04-custom-stages/04-01-creating-a-stage.html"
+      ]
+    },
+    {
+      "id": "stage-animated-props",
+      "area": "Stage & Position",
+      "rule": "Stage props có thể có animation list/startingAnimation/danceEvery; cần giữ atlas và frame mapping nếu prop động.",
+      "keywords": [
+        "stage",
+        "prop",
+        "animations",
+        "startingAnimation",
+        "danceEvery"
+      ],
+      "symptom": "Props stage đứng yên sau chuyển",
+      "check": "Kiểm tra animation data và file atlas phụ.",
+      "recommended_action": "Chuyển phần tĩnh thành props; phần động cần hỗ trợ animation và test nhịp.",
+      "confidence": "high",
+      "sources": [
+        "https://funkincrew.github.io/funkin-modding-docs/04-custom-stages/04-01-creating-a-stage.html"
+      ]
+    },
+    {
+      "id": "stage-colors-as-assets",
+      "area": "Stage & Position",
+      "rule": "Theo tài liệu stage hiện tại, assetPath có thể là màu hex tạo ô màu 1x1; không nhất thiết mọi prop đều cần PNG.",
+      "keywords": [
+        "assetPath",
+        "color",
+        "hex",
+        "stage",
+        "prop"
+      ],
+      "symptom": "Converter báo thiếu ảnh cho prop màu",
+      "check": "Kiểm tra assetPath có phải mã hex hợp lệ không.",
+      "recommended_action": "Giữ màu hex nếu schema target hỗ trợ; không tạo file ảnh giả.",
+      "confidence": "high",
+      "sources": [
+        "https://funkincrew.github.io/funkin-modding-docs/04-custom-stages/04-01-creating-a-stage.html"
+      ]
+    },
+    {
+      "id": "stage-position-preview",
+      "area": "Stage & Position",
+      "rule": "Preview kéo thả chỉ cập nhật calibration tĩnh; nó không mô phỏng chính xác camera, scrolling, zIndex và animation runtime.",
+      "keywords": [
+        "drag",
+        "preview",
+        "calibration"
+      ],
+      "symptom": "Vị trí game thực khác preview",
+      "check": "Chụp runtime stage ở cùng frame/camera zoom.",
+      "recommended_action": "Dùng preview làm công cụ nhập offset ban đầu; xác nhận trong game.",
+      "confidence": "high",
+      "sources": [
+        "https://funkincrew.github.io/funkin-modding-docs/04-custom-stages/04-01-creating-a-stage.html"
+      ]
+    },
+    {
+      "id": "stage-multiple-song-casts",
+      "area": "Stage & Position",
+      "rule": "Nhiều bài có thể sử dụng cùng stage ID với cast khác nhau; phải giữ stage reuse và character mapping theo từng bài.",
+      "keywords": [
+        "shared",
+        "stage",
+        "multiple",
+        "songs",
+        "cast"
+      ],
+      "symptom": "Một bài sử dụng sai cast",
+      "check": "Tổng hợp stage usage theo song và role.",
+      "recommended_action": "Không ghi đè một stage toàn cục bằng giá trị của một bài; lưu biến thể/cảnh báo.",
+      "confidence": "high",
+      "sources": [
+        "https://funkincrew.github.io/funkin-modding-docs/04-custom-stages/04-02-using-a-stage-in-a-song.html"
+      ]
+    },
+    {
+      "id": "stage-dynamic-script-props",
+      "area": "Stage & Position",
+      "rule": "Prop được tạo/điều khiển bằng Psych Lua không được tái tạo chỉ bằng stage JSON nếu có tween, visibility hoặc lifecycle runtime.",
+      "keywords": [
+        "Lua",
+        "makeLuaSprite",
+        "removeLuaSprite",
+        "tween",
+        "stage"
+      ],
+      "symptom": "Nền động mất hoặc không xuất hiện",
+      "check": "Tìm create/remove/tween calls và references.",
+      "recommended_action": "Chuyển static object sang stage JSON, viết lại dynamic behavior bằng HScript sau kiểm tra.",
+      "confidence": "high",
+      "sources": [
+        "https://github.com/ShadowMario/FNF-PsychEngine/wiki/Lua-Script-API",
+        "https://funkincrew.github.io/funkin-modding-docs/20-using-hscript/20-00-using-hscript.html"
+      ]
+    },
+    {
+      "id": "stage-version-scope",
+      "area": "Stage & Position",
+      "rule": "Ví dụ Stage 1.0.1 từ docs hiện tại là mốc tham khảo; không kết luận mọi field đều có trong FNF 0.8.8 khi chưa kiểm tra build đích.",
+      "keywords": [
+        "StageData",
+        "version",
+        "1.0.1",
+        "version",
+        "0.8.8"
+      ],
+      "symptom": "Target bỏ qua field mới",
+      "check": "So sánh target game data version và bundled assets.",
+      "recommended_action": "Gắn nguồn và version vào từng schema rule; tránh tự nâng version.",
+      "confidence": "high",
+      "sources": [
+        "https://funkincrew.github.io/funkin-modding-docs/04-custom-stages/04-01-creating-a-stage.html"
+      ]
+    }
+  ]
+}

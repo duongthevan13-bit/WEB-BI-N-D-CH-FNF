@@ -1,0 +1,24 @@
+{
+  "schema": "fnf-ai-knowledge-pack/1.0",
+  "id": "song-variations",
+  "name": "Variations & độ khó",
+  "version": "6.0.0",
+  "target": "FNF V-Slice 0.8.8",
+  "rules": [
+    {
+      "id": "variation-groups",
+      "area": "Variations",
+      "rule": "Variation nhóm các độ khó dùng chung metadata; có thể định nghĩa BPM, BPM changes, artist, charter, album, stage, character, instrumental và vocal track."
+    },
+    {
+      "id": "variation-specific-files",
+      "area": "Variation files",
+      "rule": "Kiểm tra metadata-<variationID>.json và chart-<variationID>.json cho từng variation được khai báo; không gộp sai dữ liệu remix."
+    },
+    {
+      "id": "difficulty-membership",
+      "area": "Difficulty",
+      "rule": "Danh sách difficulty thuộc variation phải được đối chiếu với chart difficulty thực tế và tên file đầu ra."
+    }
+  ]
+}

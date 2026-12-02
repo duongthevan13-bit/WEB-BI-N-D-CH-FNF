@@ -1,0 +1,224 @@
+{
+  "name": "FNF Conversion AI Knowledge Base",
+  "version": "2026-12-02-v6.0.0",
+  "target": "FNF V-Slice 0.8.8",
+  "scope": "Chỉ kiến thức định dạng, tài nguyên và chuyển đổi mod Friday Night Funkin.",
+  "rules": [
+    {
+      "id": "psych-chart",
+      "area": "Psych Engine chart",
+      "rule": "Đọc chart từ data/<song>.json hoặc data/<song>/<difficulty>.json; dữ liệu có thể nằm trong thuộc tính song; kiểm tra notes và events trước khi chuyển."
+    },
+    {
+      "id": "vslice-song",
+      "area": "V-Slice song",
+      "rule": "Tệp metadata và chart nằm trong data/songs/<songId>/<songId>-metadata.json và data/songs/<songId>/<songId>-chart.json."
+    },
+    {
+      "id": "vslice-audio",
+      "area": "Audio",
+      "rule": "Tài nguyên âm thanh được đặt trong songs/<songId>; giữ tên Inst và voice stems khớp các đường dẫn metadata."
+    },
+    {
+      "id": "levels",
+      "area": "Level / Story Mode",
+      "rule": "Dùng data/levels để định nghĩa level; song cần được gắn với level phù hợp để xuất hiện trong Story Mode. Kiểm tra riêng Freeplay trên bản game đích."
+    },
+    {
+      "id": "character",
+      "area": "Character JSON",
+      "rule": "Character data nằm trong data/characters; renderType gồm sparrow, packer, animateatlas, multisparrow; assetPath tương đối với images."
+    },
+    {
+      "id": "animation",
+      "area": "Animation",
+      "rule": "Giữ animation name, prefix, frameIndices, offsets, frame rate và assetPath theo từng animation nếu atlas thay đổi."
+    },
+    {
+      "id": "stage",
+      "area": "Stage JSON",
+      "rule": "Stage data nằm trong data/stages; schema tài liệu hiện tại là 1.0.1; có cameraZoom, props và characters."
+    },
+    {
+      "id": "feet-anchor",
+      "area": "Character positioning",
+      "rule": "V-Slice đặt character.x/y bằng stage character position trừ characterOrigin. Stage position là feet anchor; cameraOffsets phải độc lập."
+    },
+    {
+      "id": "stage-prop",
+      "area": "Stage props",
+      "rule": "Bảo toàn name, assetPath, position, scale, scroll, alpha, angle, zIndex và animation của props khi nguồn hỗ trợ."
+    },
+    {
+      "id": "camera-offsets",
+      "area": "Camera offsets",
+      "rule": "cameraOffsets điều chỉnh điểm nhìn camera và phải được giữ tách biệt với stage feet position, characterOrigin, animation offsets và scale."
+    },
+    {
+      "id": "atlases",
+      "area": "Atlas formats",
+      "rule": "Sparrow, Packer, AnimateAtlas và MultiSparrow có cấu trúc khác nhau; cần phân tích atlas và frame thực tế, không đoán chỉ từ kích thước ảnh tổng."
+    },
+    {
+      "id": "events",
+      "area": "Events",
+      "rule": "Chỉ ánh xạ các event đã biết; ghi cảnh báo với event không hỗ trợ hoặc custom event."
+    },
+    {
+      "id": "notes",
+      "area": "Custom notes",
+      "rule": "Custom note type có logic chơi riêng có thể cần viết lại trong engine đích; không chỉ đổi tên JSON."
+    },
+    {
+      "id": "scripts",
+      "area": "Lua / HScript / Haxe",
+      "rule": "Không thực thi mã script từ ZIP. Phân tích tĩnh có thể phát hiện callback/API nhưng không chứng minh script đã được dịch."
+    },
+    {
+      "id": "runtime",
+      "area": "Advanced runtime features",
+      "rule": "Shader, video playback, modchart và gameplay custom cần triển khai riêng và thử nghiệm runtime."
+    },
+    {
+      "id": "archive-safety",
+      "area": "ZIP safety",
+      "rule": "Chặn path traversal, absolute path và file thực thi; không chạy APK, EXE, DLL, SO, shell script hoặc script nguồn của mod."
+    },
+    {
+      "id": "fnfc-is-zip",
+      "area": "FNFC chart package",
+      "rule": "A .fnfc chart package is a ZIP container that can include manifest.json, song metadata JSON, chart JSON, Inst.ogg, and one or more voice stems; inspect its contents before mapping."
+    },
+    {
+      "id": "vslice-song-paths",
+      "area": "Song directory layout",
+      "rule": "Song metadata and chart JSON belong in data/songs/<songId>; matching audio files belong in songs/<songId>. Confirm internal song IDs and filenames agree."
+    },
+    {
+      "id": "song-level-registration",
+      "area": "Freeplay and Story Mode",
+      "rule": "Official modding documentation states that each custom song must be associated with a Story Mode level to appear in Freeplay; check level registration when a converted song is missing from menus."
+    },
+    {
+      "id": "song-variations",
+      "area": "Song variations",
+      "rule": "Variations group difficulties that share metadata. A variation can define BPM changes, artist, charter, album, stage, characters, instrumental/vocal tracks, included difficulties, and variation-specific chart/event data."
+    },
+    {
+      "id": "variation-files",
+      "area": "Variation file naming",
+      "rule": "When a song defines variations, inspect metadata-<variationID>.json and chart-<variationID>.json files for each listed variation; do not collapse distinct remix metadata into one default chart."
+    },
+    {
+      "id": "character-song-binding",
+      "area": "Character selection in song metadata",
+      "rule": "Song metadata playData.characters can reference player, girlfriend, and opponent character IDs; verify those IDs resolve to character definitions in the target mod."
+    },
+    {
+      "id": "stage-song-binding",
+      "area": "Stage selection in song metadata",
+      "rule": "Song metadata playData.stage can reference a custom stage ID; verify that the stage ID matches the Stage JSON registry entry."
+    },
+    {
+      "id": "official-doc-scope",
+      "area": "Knowledge source quality",
+      "rule": "The official Funkin' Crew modding documentation is a maintained source. Record the exact page URL and retrieval date when syncing online documentation; do not treat the latest main-branch docs as proof every field exists in a specific older game build."
+    },
+    {
+      "id": "target-version-caution",
+      "area": "Version compatibility",
+      "rule": "Every field taken from current main-branch docs/source must be marked as a reference, not assumed to exist in FNF V-Slice 0.8.8. Confirm against exact target build assets/schema before writing version-sensitive JSON."
+    },
+    {
+      "id": "chart-invariant",
+      "area": "Chart validation",
+      "rule": "Compare source/output note counts, sustain durations, lane ranges, event counts, BPM segments and timestamp ranges per difficulty; report any intentional or unexplained delta."
+    },
+    {
+      "id": "offline-knowledge",
+      "area": "Knowledge packs",
+      "rule": "Offline packs are optional knowledge modules. Each downloaded pack must be <=25,000,000 bytes and the aggregate installed size <=500,000,000 bytes; pack content must have a source/provenance or explicit authored status."
+    },
+    {
+      "id": "android-runtime-validation",
+      "area": "Runtime validation",
+      "rule": "Browser conversion and Node tests do not establish success in Android FNF. Test the output in the exact 0.8.8 build on the target device, especially audio, long notes, character placement, atlases, shaders and video."
+    }
+  ],
+  "online_sources": [
+    {
+      "title": "Creating a Chart",
+      "url": "https://funkincrew.github.io/funkin-modding-docs/02-custom-songs-and-custom-levels/02-01-creating-a-chart.html"
+    },
+    {
+      "title": "Adding the Custom Song",
+      "url": "https://funkincrew.github.io/funkin-modding-docs/02-custom-songs-and-custom-levels/02-02-adding-the-custom-song.html"
+    },
+    {
+      "title": "Creating a Character",
+      "url": "https://funkincrew.github.io/funkin-modding-docs/03-custom-characters/03-02-creating-a-character.html"
+    },
+    {
+      "title": "Fixing Character Offsets",
+      "url": "https://funkincrew.github.io/funkin-modding-docs/03-custom-characters/03-03-fixing-character-offsets.html"
+    },
+    {
+      "title": "Creating a Stage",
+      "url": "https://funkincrew.github.io/funkin-modding-docs/04-custom-stages/04-01-creating-a-stage.html"
+    },
+    {
+      "title": "Using a Stage in a Song",
+      "url": "https://funkincrew.github.io/funkin-modding-docs/04-custom-stages/04-02-using-a-stage-in-a-song.html"
+    },
+    {
+      "title": "Stage runtime implementation",
+      "url": "https://raw.githubusercontent.com/FunkinCrew/Funkin/main/source/funkin/play/stage/Stage.hx"
+    },
+    {
+      "title": "Stage data defaults",
+      "url": "https://raw.githubusercontent.com/FunkinCrew/Funkin/main/source/funkin/data/stage/StageData.hx"
+    },
+    {
+      "title": "Official docs: What Are Variations?",
+      "url": "https://funkincrew.github.io/funkin-modding-docs/02-custom-songs-and-custom-levels/02-04-what-are-variations.html"
+    },
+    {
+      "title": "Official docs: Using a Character in a Song",
+      "url": "https://funkincrew.github.io/funkin-modding-docs/03-custom-characters/03-02-using-a-character-in-a-song.html"
+    },
+    {
+      "title": "Official FNFC specification",
+      "url": "https://github.com/FunkinCrew/Funkin/blob/main/docs/FNFC-SPEC.md"
+    },
+    {
+      "title": "Official docs: Adding variations to existing songs",
+      "url": "https://funkincrew.github.io/funkin-modding-docs/02-custom-songs-and-custom-levels/02-05-adding-variations-to-existing-songs.html"
+    },
+    {
+      "title": "Official docs: HScript",
+      "url": "https://funkincrew.github.io/funkin-modding-docs/20-using-hscript/20-00-using-hscript.html"
+    },
+    {
+      "title": "Official docs: What is HScript?",
+      "url": "https://funkincrew.github.io/funkin-modding-docs/20-using-hscript/20-01-what-is-hscript.html"
+    },
+    {
+      "title": "Psych Engine Lua Script API (archived wiki)",
+      "url": "https://github.com/ShadowMario/FNF-PsychEngine/wiki/Lua-Script-API"
+    },
+    {
+      "title": "Funkin CharacterData source (main branch; version caution)",
+      "url": "https://github.com/FunkinCrew/Funkin/blob/main/source/funkin/data/character/CharacterData.hx"
+    }
+  ],
+  "limitations": [
+    "Đây là cơ sở tri thức chuyên FNF và bộ quy tắc; không phải mô hình LLM được huấn luyện trên toàn bộ Internet.",
+    "Tài liệu online có thể cập nhật sau FNF 0.8.8; ứng dụng cố định đích 0.8.8 và phải ghi rõ khác biệt phiên bản.",
+    "Tệp ZIP mod được xử lý cục bộ; chỉ tải tài liệu công khai, không tải ZIP hoặc nội dung riêng của người dùng lên mạng.",
+    "Bộ gói V5 dùng danh sách manifest và giới hạn 25 MiB/gói; ngân sách 500 MiB là mức mở rộng tối đa, không phải dữ liệu đã được nhồi sẵn.",
+    "The 500 MB number is a hard aggregate expansion budget, not a target ZIP size. Each independently downloaded pack is capped at 25,000,000 bytes; the application works with the smaller core knowledge base when no optional packs are installed.",
+    "V-Slice schema references from current official docs or the main source branch may postdate the user target 0.8.8 build; version-sensitive rules are advisory until checked against the exact 0.8.8 APK/assets.",
+    "The Psych Engine Lua wiki is an archived reference; API names and behavior depend on the Psych Engine build used by the source mod."
+  ],
+  "target_version_policy": "Target pinned to 0.8.8. Live documentation and main-branch source may describe newer schemas. Use as guidance only where target-build evidence is absent; mark version-sensitive assumptions."
+}

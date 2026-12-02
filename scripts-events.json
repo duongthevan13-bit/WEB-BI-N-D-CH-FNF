@@ -1,0 +1,24 @@
+{
+  "schema": "fnf-ai-knowledge-pack/1.0",
+  "id": "scripts-events",
+  "name": "Script & sự kiện",
+  "version": "6.0.0",
+  "target": "FNF V-Slice 0.8.8",
+  "rules": [
+    {
+      "id": "static-script-analysis",
+      "area": "Lua/HScript/Haxe",
+      "rule": "Chỉ phân tích tĩnh script nguồn trong ZIP; không thực thi và không tuyên bố dịch tự động gameplay nếu chưa có runtime tương thích."
+    },
+    {
+      "id": "unknown-events",
+      "area": "Events",
+      "rule": "Ghi lại event chưa hỗ trợ vào báo cáo; chỉ ánh xạ event đã được xác nhận."
+    },
+    {
+      "id": "custom-note-types",
+      "area": "Custom notes",
+      "rule": "Custom note type có gameplay riêng cần triển khai logic riêng trong engine đích, không chỉ đổi tên trường JSON."
+    }
+  ]
+}

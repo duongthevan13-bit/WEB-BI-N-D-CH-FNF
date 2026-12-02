@@ -1,0 +1,79 @@
+{
+  "schema": "fnf-ai-knowledge-pack/1.0",
+  "id": "event-matrix",
+  "name": "Ánh xạ event Psych → V-Slice",
+  "version": "6.0.0",
+  "target": "FNF V-Slice 0.8.8",
+  "rules": [
+    {
+      "id": "event-camera-follow-pos",
+      "area": "Event Psych → V-Slice",
+      "rule": "camera follow pos [mapped] → FocusCamera (char -1, x/y). Đã chuyển tự động sang FocusCamera theo tọa độ."
+    },
+    {
+      "id": "event-camera-target",
+      "area": "Event Psych → V-Slice",
+      "rule": "camera_target [mapped] → FocusCamera (char 0/1/2). Đã chuyển tự động sang FocusCamera theo nhân vật."
+    },
+    {
+      "id": "event-camera-zoom-with-tween",
+      "area": "Event Psych → V-Slice",
+      "rule": "camera zoom with tween [mapped] → ZoomCamera (mode direct). Đã chuyển tự động; thời lượng đổi từ giây sang step theo BPM."
+    },
+    {
+      "id": "event-play-animation",
+      "area": "Event Psych → V-Slice",
+      "rule": "play animation [mapped] → PlayAnimation. Đã chuyển tự động; kiểm tra tên animation tồn tại trong character JSON."
+    },
+    {
+      "id": "event-add-camera-zoom",
+      "area": "Event Psych → V-Slice",
+      "rule": "add camera zoom [approximate] → ZoomCamera hoặc SetCameraBop. Psych cộng zoom tức thời cho camera game/HUD rồi tự trở về; V-Slice không có event bump 1:1. Xấp xỉ bằng ZoomCamera hoặc SetCameraBop, hoặc viết scripted song event; cần chơi thử."
+    },
+    {
+      "id": "event-hey",
+      "area": "Event Psych → V-Slice",
+      "rule": "hey! [manual] → PlayAnimation. Psych phát animation hey (BF) / cheer (GF). Đặt PlayAnimation cho đúng nhân vật bằng tên animation thật trong character JSON."
+    },
+    {
+      "id": "event-set-gf-speed",
+      "area": "Event Psych → V-Slice",
+      "rule": "set gf speed [none] → (không có). danceEvery của V-Slice nằm trong character JSON và cố định; đổi tốc độ nhảy giữa bài cần script."
+    },
+    {
+      "id": "event-alt-idle-animation",
+      "area": "Event Psych → V-Slice",
+      "rule": "alt idle animation [manual] → PlayAnimation + script. Psych đổi hậu tố animation idle (-alt). V-Slice cần animation -alt trong character JSON và script để thay idle; PlayAnimation chỉ phát một lần."
+    },
+    {
+      "id": "event-screen-shake",
+      "area": "Event Psych → V-Slice",
+      "rule": "screen shake [none] → scripted song event. Không có event rung màn hình trong danh sách event tích hợp đã xác nhận; cần scripted song event (HScript) gọi rung camera."
+    },
+    {
+      "id": "event-change-character",
+      "area": "Event Psych → V-Slice",
+      "rule": "change character [manual] → SetCharacter (cần xác minh). Một số tài liệu nhắc event đổi nhân vật giữa bài; xác minh event này và schema trên bản game đích trước khi ánh xạ, đồng thời chuyển cả character JSON nhân vật đích."
+    },
+    {
+      "id": "event-change-scroll-speed",
+      "area": "Event Psych → V-Slice",
+      "rule": "change scroll speed [manual] → ScrollSpeed (cần xác minh). Psych đổi tốc độ cuộn kèm thời lượng tween. V-Slice có scrollSpeed theo độ khó trong chart; event đổi giữa bài cần xác minh trên bản đích."
+    },
+    {
+      "id": "event-set-property",
+      "area": "Event Psych → V-Slice",
+      "rule": "set property [none] → (không có). Gán thuộc tính tùy ý của engine Psych; cần viết lại thành script V-Slice cho đúng đối tượng."
+    },
+    {
+      "id": "event-play-sound",
+      "area": "Event Psych → V-Slice",
+      "rule": "play sound [none] → scripted song event. Không có event phát âm thanh tích hợp đã xác nhận; dùng script (ví dụ FlxG.sound.play) và chép tệp âm thanh vào mod."
+    },
+    {
+      "id": "event-custom",
+      "area": "Event Psych → V-Slice",
+      "rule": "Event tùy chỉnh [custom] → ScriptedSongEvent (.hxc). Event tùy chỉnh: đọc custom_events/<tên>.lua/.json để biết hành vi, rồi viết scripted song event V-Slice kế thừa SongEvent."
+    }
+  ]
+}

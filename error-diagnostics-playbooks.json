@@ -1,0 +1,359 @@
+{
+  "schema": "fnf-ai-knowledge-pack/1.1",
+  "id": "error-diagnostics-playbooks",
+  "name": "Chẩn đoán lỗi thường gặp",
+  "version": "6.0.0",
+  "target": "FNF V-Slice 0.8.8",
+  "scope": "Curated FNF conversion knowledge. Version-sensitive fields are marked and must be checked against the exact V-Slice 0.8.8 build.",
+  "rules": [
+    {
+      "id": "missing-song-in-menu",
+      "area": "Common Error Diagnosis",
+      "rule": "Không thấy bài trong menu: Song có file chart/audio nhưng chưa được đăng ký qua song metadata hoặc level data.",
+      "keywords": [
+        "song",
+        "not",
+        "visible",
+        "missing",
+        "freeplay",
+        "menu"
+      ],
+      "symptom": "Song có file chart/audio nhưng chưa được đăng ký qua song metadata hoặc level data.",
+      "check": "Đếm song folders; kiểm tra metadata filenames, difficulties, playData, level registry và song ID.",
+      "recommended_action": "Sửa registration trước khi chuyển chart lại.",
+      "confidence": "curated",
+      "sources": [
+        "https://funkincrew.github.io/funkin-modding-docs/02-custom-songs-and-custom-levels/02-02-adding-the-custom-song.html"
+      ]
+    },
+    {
+      "id": "missing-background",
+      "area": "Common Error Diagnosis",
+      "rule": "Mất nền sân khấu: Stage JSON có thể trỏ sai assetPath, thiếu ảnh, sai case hoặc asset nằm ngoài shared/images.",
+      "keywords": [
+        "background",
+        "missing",
+        "black",
+        "stage"
+      ],
+      "symptom": "Stage JSON có thể trỏ sai assetPath, thiếu ảnh, sai case hoặc asset nằm ngoài shared/images.",
+      "check": "Tìm PNG/atlas theo exact relative path và kiểm tra JSON stage prop.",
+      "recommended_action": "Đồng bộ assetPath với vị trí ảnh, giữ alpha và đúng file atlas.",
+      "confidence": "curated",
+      "sources": [
+        "https://funkincrew.github.io/funkin-modding-docs/04-custom-stages/04-01-creating-a-stage.html"
+      ]
+    },
+    {
+      "id": "missing-health-icon",
+      "area": "Common Error Diagnosis",
+      "rule": "Mất icon thanh máu: healthIcon ID/asset có thể không được chuyển hoặc đường dẫn/icon sprite sheet thiếu.",
+      "keywords": [
+        "health",
+        "icon",
+        "missing",
+        "HUD"
+      ],
+      "symptom": "healthIcon ID/asset có thể không được chuyển hoặc đường dẫn/icon sprite sheet thiếu.",
+      "check": "Kiểm tra character healthIcon, icon ID và tài nguyên HUD.",
+      "recommended_action": "Chuyển icon riêng và test với từng nhân vật.",
+      "confidence": "curated",
+      "sources": [
+        "https://github.com/FunkinCrew/Funkin/blob/main/source/funkin/data/character/CharacterData.hx"
+      ]
+    },
+    {
+      "id": "character-position-wrong",
+      "area": "Common Error Diagnosis",
+      "rule": "Nhân vật sai vị trí: Sai characterOrigin/atlas geometry, double offset hoặc dùng tọa độ source trực tiếp.",
+      "keywords": [
+        "character",
+        "feet",
+        "position",
+        "wrong",
+        "float",
+        "floor"
+      ],
+      "symptom": "Sai characterOrigin/atlas geometry, double offset hoặc dùng tọa độ source trực tiếp.",
+      "check": "Đo frame idle bounds, scale, offsets và stage anchor riêng.",
+      "recommended_action": "Tính feet anchor từ geometry đã xác minh, sau đó hiệu chỉnh camera riêng.",
+      "confidence": "curated",
+      "sources": [
+        "https://funkincrew.github.io/funkin-modding-docs/04-custom-stages/04-01-creating-a-stage.html",
+        "https://github.com/FunkinCrew/Funkin/blob/main/source/funkin/data/character/CharacterData.hx"
+      ]
+    },
+    {
+      "id": "character-facing-wrong",
+      "area": "Common Error Diagnosis",
+      "rule": "Nhân vật quay sai hướng: flipX ở character/animation hoặc atlas ảnh đã lật sẵn có thể bị áp hai lần.",
+      "keywords": [
+        "character",
+        "facing",
+        "flipX",
+        "direction"
+      ],
+      "symptom": "flipX ở character/animation hoặc atlas ảnh đã lật sẵn có thể bị áp hai lần.",
+      "check": "So sánh frame source, flipX, note direction và mirror flags.",
+      "recommended_action": "Bỏ một lớp flip dư; test idle và cả 4 hướng sing.",
+      "confidence": "curated",
+      "sources": [
+        "https://github.com/FunkinCrew/Funkin/blob/main/source/funkin/data/character/CharacterData.hx"
+      ]
+    },
+    {
+      "id": "long-note-frozen",
+      "area": "Common Error Diagnosis",
+      "rule": "Nốt dài bị đứng rồi biến mất: Converter có thể chỉ tạo note head mà thiếu duration/sustain representation hoặc tail handling.",
+      "keywords": [
+        "long",
+        "note",
+        "frozen",
+        "disappears",
+        "sustain",
+        "hold"
+      ],
+      "symptom": "Converter có thể chỉ tạo note head mà thiếu duration/sustain representation hoặc tail handling.",
+      "check": "So sánh thời lượng nốt source với output chart.",
+      "recommended_action": "Sửa sustain mapping; thêm regression chart với hold 1/2/4 beats.",
+      "confidence": "curated",
+      "sources": [
+        "https://funkincrew.github.io/funkin-modding-docs/02-custom-songs-and-custom-levels/02-01-creating-a-chart.html"
+      ]
+    },
+    {
+      "id": "audio-out-of-sync",
+      "area": "Common Error Diagnosis",
+      "rule": "Nhạc và nốt lệch: Đổi đơn vị timestamp, BPM segment hoặc cộng offset hai lần.",
+      "keywords": [
+        "audio",
+        "chart",
+        "out",
+        "of",
+        "sync",
+        "offset"
+      ],
+      "symptom": "Đổi đơn vị timestamp, BPM segment hoặc cộng offset hai lần.",
+      "check": "Đối chiếu 3 điểm: đầu bài, sau BPM change, cuối bài.",
+      "recommended_action": "Sửa đơn vị/timeChanges và áp offset đúng một lần.",
+      "confidence": "curated",
+      "sources": [
+        "https://github.com/FunkinCrew/Funkin/blob/main/docs/FNFC-SPEC.md"
+      ]
+    },
+    {
+      "id": "script-effect-lost",
+      "area": "Common Error Diagnosis",
+      "rule": "Mất hiệu ứng script: Psych Lua/HScript API không tương thích V-Slice và rule engine chỉ phân tích tĩnh.",
+      "keywords": [
+        "lua",
+        "effect",
+        "lost",
+        "modchart",
+        "hscript"
+      ],
+      "symptom": "Psych Lua/HScript API không tương thích V-Slice và rule engine chỉ phân tích tĩnh.",
+      "check": "Đọc script path, callback, API calls, assets và trigger source.",
+      "recommended_action": "Viết lại gameplay behavior hoặc công khai phần không hỗ trợ.",
+      "confidence": "curated",
+      "sources": [
+        "https://github.com/ShadowMario/FNF-PsychEngine/wiki/Lua-Script-API",
+        "https://funkincrew.github.io/funkin-modding-docs/20-using-hscript/20-00-using-hscript.html"
+      ]
+    },
+    {
+      "id": "video-not-playing",
+      "area": "Common Error Diagnosis",
+      "rule": "Video không chạy: File video chỉ được copy; thiếu playback API, trigger hoặc codec target.",
+      "keywords": [
+        "video",
+        "not",
+        "playing",
+        "black",
+        "screen"
+      ],
+      "symptom": "File video chỉ được copy; thiếu playback API, trigger hoặc codec target.",
+      "check": "Kiểm tra event trigger, video path, codec và runtime support.",
+      "recommended_action": "Tạo video integration riêng; nếu không support, ghi manual.",
+      "confidence": "curated",
+      "sources": [
+        "https://funkincrew.github.io/funkin-modding-docs/20-using-hscript/20-00-using-hscript.html"
+      ]
+    },
+    {
+      "id": "zip-conversion-empty",
+      "area": "Common Error Diagnosis",
+      "rule": "ZIP output thiếu bài: Có thể root folder detection sai, mod root lồng, hoặc lỗi mapping song IDs.",
+      "keywords": [
+        "output",
+        "zip",
+        "missing",
+        "songs",
+        "empty"
+      ],
+      "symptom": "Có thể root folder detection sai, mod root lồng, hoặc lỗi mapping song IDs.",
+      "check": "So sánh archive listing, source profile và output file manifest.",
+      "recommended_action": "Fix root + ID mapping; không tạo archive thành công giả.",
+      "confidence": "curated",
+      "sources": [
+        "https://github.com/FunkinCrew/Funkin/blob/main/docs/FNFC-SPEC.md"
+      ]
+    },
+    {
+      "id": "gemini-401",
+      "area": "Common Error Diagnosis",
+      "rule": "Gemini 401/403: API key sai, bị thu hồi, project/API restrictions hoặc key của provider khác đang dán vào Gemini.",
+      "keywords": [
+        "Gemini",
+        "API",
+        "key",
+        "authentication",
+        "401",
+        "403"
+      ],
+      "symptom": "API key sai, bị thu hồi, project/API restrictions hoặc key của provider khác đang dán vào Gemini.",
+      "check": "Kiểm tra key từ AI Studio, project và endpoint Gemini; tuyệt đối không post key công khai.",
+      "recommended_action": "Thu hồi key đã lộ, tạo key mới, thử model có trong quyền project.",
+      "confidence": "curated",
+      "sources": [
+        "https://github.com/FunkinCrew/Funkin/blob/main/docs/FNFC-SPEC.md"
+      ]
+    },
+    {
+      "id": "gemini-429",
+      "area": "Common Error Diagnosis",
+      "rule": "Gemini 429 quota: Free-tier quota/rate limit bị vượt hoặc model không có quota cho project.",
+      "keywords": [
+        "Gemini",
+        "API",
+        "quota",
+        "429",
+        "rate",
+        "limit"
+      ],
+      "symptom": "Free-tier quota/rate limit bị vượt hoặc model không có quota cho project.",
+      "check": "Kiểm tra model, RPM/TPM/RPD và usage trong AI Studio/console.",
+      "recommended_action": "Chờ reset hoặc giảm prompt, dùng model free-tier được tài khoản cấp.",
+      "confidence": "curated",
+      "sources": [
+        "https://github.com/FunkinCrew/Funkin/blob/main/docs/FNFC-SPEC.md"
+      ]
+    },
+    {
+      "id": "gemini-404-model",
+      "area": "Common Error Diagnosis",
+      "rule": "Gemini 404 model not found: Model ID không còn hỗ trợ, sai tên hoặc không bật cho project.",
+      "keywords": [
+        "Gemini",
+        "model",
+        "id",
+        "404",
+        "generateContent"
+      ],
+      "symptom": "Model ID không còn hỗ trợ, sai tên hoặc không bật cho project.",
+      "check": "Kiểm tra model list/API version và khả năng generateContent.",
+      "recommended_action": "Đổi model ID sang model đang được Google hỗ trợ; không tự thêm tiền giải quyết lỗi 404.",
+      "confidence": "curated",
+      "sources": [
+        "https://github.com/FunkinCrew/Funkin/blob/main/docs/FNFC-SPEC.md"
+      ]
+    },
+    {
+      "id": "gemini-cors",
+      "area": "Common Error Diagnosis",
+      "rule": "Gemini CORS/network: Browser direct API request có thể bị chặn bởi mạng, extension hoặc CORS.",
+      "keywords": [
+        "Gemini",
+        "CORS",
+        "browser",
+        "TypeError",
+        "network"
+      ],
+      "symptom": "Browser direct API request có thể bị chặn bởi mạng, extension hoặc CORS.",
+      "check": "Thử HTTPS, tắt extension chặn, kiểm tra DevTools Network/Console.",
+      "recommended_action": "Không nhúng secret key vào backend công khai; nếu cần proxy hãy dùng server riêng có secret storage.",
+      "confidence": "curated",
+      "sources": [
+        "https://github.com/FunkinCrew/Funkin/blob/main/docs/FNFC-SPEC.md"
+      ]
+    },
+    {
+      "id": "json-parse-failure",
+      "area": "Common Error Diagnosis",
+      "rule": "JSON parse error: Tệp có JSON malformed, encoding bất thường hoặc bị cắt khi giải nén.",
+      "keywords": [
+        "JSON",
+        "syntax",
+        "trailing",
+        "comma",
+        "invalid",
+        "encoding"
+      ],
+      "symptom": "Tệp có JSON malformed, encoding bất thường hoặc bị cắt khi giải nén.",
+      "check": "Đọc error line/column và xác minh bytes/UTF-8.",
+      "recommended_action": "Sửa đúng token lỗi, không auto-delete các trường lạ.",
+      "confidence": "curated",
+      "sources": [
+        "https://github.com/FunkinCrew/Funkin/blob/main/docs/FNFC-SPEC.md"
+      ]
+    },
+    {
+      "id": "asset-case-mismatch",
+      "area": "Common Error Diagnosis",
+      "rule": "Tệp asset có nhưng không tải: Tham chiếu file có thể khác chữ hoa/thường so với entry path.",
+      "keywords": [
+        "asset",
+        "path",
+        "case",
+        "mismatch",
+        "Android",
+        "Linux"
+      ],
+      "symptom": "Tham chiếu file có thể khác chữ hoa/thường so với entry path.",
+      "check": "So sánh exact path/case trên output archive.",
+      "recommended_action": "Sửa tham chiếu hoặc rename asset đồng bộ.",
+      "confidence": "curated",
+      "sources": [
+        "https://github.com/FunkinCrew/Funkin/blob/main/docs/FNFC-SPEC.md"
+      ]
+    },
+    {
+      "id": "stale-service-worker",
+      "area": "Common Error Diagnosis",
+      "rule": "Trang web vẫn hiện bản Converter cũ: Service Worker có thể cache HTML/JS cũ sau khi cập nhật deploy.",
+      "keywords": [
+        "stale",
+        "service",
+        "worker",
+        "cache",
+        "PWA"
+      ],
+      "symptom": "Service Worker có thể cache HTML/JS cũ sau khi cập nhật deploy.",
+      "check": "So sánh version trên footer và mở trang sau cập nhật cache.",
+      "recommended_action": "Bump cache version, force update, đóng tab cũ và reload.",
+      "confidence": "curated",
+      "sources": [
+        "https://github.com/FunkinCrew/Funkin/blob/main/docs/FNFC-SPEC.md"
+      ]
+    },
+    {
+      "id": "knowledge-pack-size-mismatch",
+      "area": "Common Error Diagnosis",
+      "rule": "Tải kho kiến thức báo sai dung lượng: Manifest size_bytes không khớp bytes thực hoặc cache chứa URL/version cũ.",
+      "keywords": [
+        "pack",
+        "manifest",
+        "size",
+        "mismatch",
+        "cache"
+      ],
+      "symptom": "Manifest size_bytes không khớp bytes thực hoặc cache chứa URL/version cũ.",
+      "check": "Tính byte thực của JSON UTF-8 và so sánh manifest.",
+      "recommended_action": "Cập nhật manifest + URL version, xóa cache cũ và tải lại.",
+      "confidence": "curated",
+      "sources": [
+        "https://github.com/FunkinCrew/Funkin/blob/main/docs/FNFC-SPEC.md"
+      ]
+    }
+  ]
+}

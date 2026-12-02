@@ -1,9 +1,23 @@
 {
-  "name": "FNF V-Slice Converter",
-  "short_name": "FNF Converter",
-  "start_url": "./",
+  "name": "FNF Conversion AI V6.0.0",
+  "short_name": "FNF AI V6",
+  "description": "Công cụ web chuyên FNF, Psych Engine sang V-Slice 0.8.8, Gemini API và kho kiến thức mở rộng.",
+  "lang": "vi",
+  "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#090a13",
   "theme_color": "#0a0b16",
-  "description": "Psych Engine to FNF V-Slice 0.8.8 browser converter"
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
 }

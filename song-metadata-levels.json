@@ -1,0 +1,378 @@
+{
+  "schema": "fnf-ai-knowledge-pack/1.1",
+  "id": "song-metadata-levels",
+  "name": "Song, variation & level",
+  "version": "6.0.0",
+  "target": "FNF V-Slice 0.8.8",
+  "scope": "Curated FNF conversion knowledge. Version-sensitive fields are marked and must be checked against the exact V-Slice 0.8.8 build.",
+  "rules": [
+    {
+      "id": "song-metadata-chart-pair",
+      "area": "Song metadata & Level",
+      "rule": "Mỗi song variation cần cặp metadata/chart tương ứng; metadata mô tả hiển thị và playData, chart giữ note/event data.",
+      "keywords": [
+        "metadata",
+        "chart",
+        "pair",
+        "song",
+        "data"
+      ],
+      "symptom": "Song load được nhưng thiếu chart hoặc menu không đúng",
+      "check": "Kiểm tra cặp <songid>-metadata.json và <songid>-chart.json.",
+      "recommended_action": "Sinh/cập nhật cặp tệp tương ứng, không trộn menu metadata vào chart.",
+      "confidence": "high",
+      "sources": [
+        "https://github.com/FunkinCrew/Funkin/blob/main/docs/FNFC-SPEC.md"
+      ]
+    },
+    {
+      "id": "song-metadata-timechanges",
+      "area": "Song metadata & Level",
+      "rule": "Metadata V-Slice có timeFormat và timeChanges; dữ liệu BPM cần có entry bắt đầu hợp lệ và timestamp phù hợp.",
+      "keywords": [
+        "timeFormat",
+        "timeChanges",
+        "BPM",
+        "metadata"
+      ],
+      "symptom": "Tempo hiển thị khác chart",
+      "check": "Kiểm tra timeFormat, số entry, timestamp và BPM.",
+      "recommended_action": "Tạo metadata time changes từ timeline đã quy đổi và xác minh bản đích.",
+      "confidence": "high",
+      "sources": [
+        "https://github.com/FunkinCrew/Funkin/blob/main/docs/FNFC-SPEC.md"
+      ]
+    },
+    {
+      "id": "song-playdata-difficulties",
+      "area": "Song metadata & Level",
+      "rule": "playData.difficulties quyết định mức khó được liệt kê; những difficulty không nằm trong list có thể bị bỏ khỏi menu.",
+      "keywords": [
+        "playData",
+        "difficulties",
+        "freeplay"
+      ],
+      "symptom": "Chỉ một số mức khó xuất hiện",
+      "check": "Đối chiếu file chart với mảng difficulties.",
+      "recommended_action": "Đăng ký mọi difficulty có chart đúng ID; bỏ các ID không có chart sau khi ghi báo cáo.",
+      "confidence": "high",
+      "sources": [
+        "https://github.com/FunkinCrew/Funkin/blob/main/docs/FNFC-SPEC.md"
+      ]
+    },
+    {
+      "id": "song-playdata-characters",
+      "area": "Song metadata & Level",
+      "rule": "playData.characters chứa ID player, girlfriend, opponent; các ID phải resolve thành nhân vật có dữ liệu.",
+      "keywords": [
+        "playData",
+        "characters",
+        "player",
+        "girlfriend",
+        "opponent"
+      ],
+      "symptom": "Nhân vật mặc định xuất hiện thay vì nhân vật mod",
+      "check": "Kiểm tra từng ID so với data/characters và nội dung character JSON.",
+      "recommended_action": "Giữ nguyên ID hợp lệ hoặc thêm character definitions/assets trước khi đăng ký.",
+      "confidence": "high",
+      "sources": [
+        "https://funkincrew.github.io/funkin-modding-docs/03-custom-characters/03-02-using-a-character-in-a-song.html"
+      ]
+    },
+    {
+      "id": "song-playdata-stage",
+      "area": "Song metadata & Level",
+      "rule": "playData.stage là ID stage; tệp stage JSON cần khớp registry ID, không chỉ khớp tên hiển thị.",
+      "keywords": [
+        "playData",
+        "stage",
+        "id",
+        "stage",
+        "registry"
+      ],
+      "symptom": "Song dùng nhầm stage mặc định",
+      "check": "So khớp stage ID với data/stages/<id>.json và alias.",
+      "recommended_action": "Chuẩn hóa ID, giữ readable name tách riêng.",
+      "confidence": "high",
+      "sources": [
+        "https://funkincrew.github.io/funkin-modding-docs/04-custom-stages/04-02-using-a-stage-in-a-song.html"
+      ]
+    },
+    {
+      "id": "song-variations-array",
+      "area": "Song metadata & Level",
+      "rule": "songVariations khai báo các variation ID và khiến game tìm metadata/chart theo hậu tố tương ứng.",
+      "keywords": [
+        "songVariations",
+        "variation",
+        "ids",
+        "metadata"
+      ],
+      "symptom": "Variation không hiện hoặc file không được nạp",
+      "check": "Kiểm tra mọi ID trong songVariations có đủ cặp tệp.",
+      "recommended_action": "Chỉ thêm variation khi metadata-<id> và chart-<id> thực sự tồn tại.",
+      "confidence": "high",
+      "sources": [
+        "https://funkincrew.github.io/funkin-modding-docs/02-custom-songs-and-custom-levels/02-04-what-are-variations.html"
+      ]
+    },
+    {
+      "id": "song-variation-patch",
+      "area": "Song metadata & Level",
+      "rule": "Khi mở rộng song của base game hoặc mod khác, dùng JSON patch merge để thêm variation thay vì ghi đè metadata gốc.",
+      "keywords": [
+        "_merge",
+        "JSON",
+        "Patch",
+        "song",
+        "variation"
+      ],
+      "symptom": "Mod làm mất metadata gốc của bài khác",
+      "check": "Kiểm tra xung đột ghi đè và vị trí _merge.",
+      "recommended_action": "Tạo patch theo đúng JSON Pointer, rồi kiểm tra patch áp dụng thành công.",
+      "confidence": "high",
+      "sources": [
+        "https://funkincrew.github.io/funkin-modding-docs/02-custom-songs-and-custom-levels/02-05-adding-variations-to-existing-songs.html"
+      ]
+    },
+    {
+      "id": "song-variation-audio",
+      "area": "Song metadata & Level",
+      "rule": "Variation có thể dùng instrumental/vocal stem riêng; audio file suffix phải tương ứng ID variation.",
+      "keywords": [
+        "Inst",
+        "variation",
+        "Voices",
+        "variation",
+        "suffix"
+      ],
+      "symptom": "Remix phát nhầm instrumental gốc",
+      "check": "So sánh metadata variation, audio ID và file names.",
+      "recommended_action": "Tạo danh sách audio map riêng từng variation.",
+      "confidence": "high",
+      "sources": [
+        "https://funkincrew.github.io/funkin-modding-docs/02-custom-songs-and-custom-levels/02-05-adding-variations-to-existing-songs.html"
+      ]
+    },
+    {
+      "id": "song-difficulty-not-variation",
+      "area": "Song metadata & Level",
+      "rule": "Difficulty và variation là hai khái niệm khác nhau: difficulty là mức chơi; variation nhóm chart/metadata/âm thanh khác nhau.",
+      "keywords": [
+        "difficulty",
+        "vs",
+        "variation"
+      ],
+      "symptom": "Hard/Erect/Pico bị gộp sai",
+      "check": "Kiểm tra difficulty list và songVariations.",
+      "recommended_action": "Không chuyển Erect/Pico thành tên difficulty nếu nguồn biểu thị variation.",
+      "confidence": "high",
+      "sources": [
+        "https://funkincrew.github.io/funkin-modding-docs/02-custom-songs-and-custom-levels/02-04-what-are-variations.html"
+      ]
+    },
+    {
+      "id": "song-preview-window",
+      "area": "Song metadata & Level",
+      "rule": "previewStart/previewEnd dùng cho đoạn preview menu; cần nằm trong thời lượng audio và dùng đúng đơn vị millisecond của spec.",
+      "keywords": [
+        "previewStart",
+        "previewEnd",
+        "audio",
+        "preview"
+      ],
+      "symptom": "Preview menu im lặng hoặc sai đoạn",
+      "check": "So sánh preview timestamps với độ dài track.",
+      "recommended_action": "Clamp/repair chỉ khi có bằng chứng; nếu không thì gắn cảnh báo.",
+      "confidence": "high",
+      "sources": [
+        "https://github.com/FunkinCrew/Funkin/blob/main/docs/FNFC-SPEC.md"
+      ]
+    },
+    {
+      "id": "song-album-artist",
+      "area": "Song metadata & Level",
+      "rule": "Album, artist và charter là metadata hiển thị; giữ thông tin nguồn và không suy ra từ tên file.",
+      "keywords": [
+        "album",
+        "artist",
+        "charter",
+        "song",
+        "metadata"
+      ],
+      "symptom": "Menu hiện sai tác giả/album",
+      "check": "Đọc giá trị trong metadata gốc và biến thể.",
+      "recommended_action": "Copy đúng giá trị và giữ nguyên dấu/ký tự UTF-8.",
+      "confidence": "high",
+      "sources": [
+        "https://github.com/FunkinCrew/Funkin/blob/main/docs/FNFC-SPEC.md"
+      ]
+    },
+    {
+      "id": "song-freeplay-vs-story",
+      "area": "Song metadata & Level",
+      "rule": "Freeplay và Story Mode có thể dựa vào registry/level khác nhau; kiểm tra cả hai tuyến thay vì kết luận từ một menu.",
+      "keywords": [
+        "freeplay",
+        "story",
+        "mode",
+        "level",
+        "registry"
+      ],
+      "symptom": "Bài xuất hiện ở Freeplay nhưng thiếu Story hoặc ngược lại",
+      "check": "Kiểm tra song metadata và level/week registration.",
+      "recommended_action": "Tạo test riêng cho Freeplay, Story và menu search.",
+      "confidence": "high",
+      "sources": [
+        "https://funkincrew.github.io/funkin-modding-docs/02-custom-songs-and-custom-levels/02-02-adding-the-custom-song.html"
+      ]
+    },
+    {
+      "id": "song-level-week-links",
+      "area": "Song metadata & Level",
+      "rule": "Level data có thể tham chiếu nhiều bài; tham chiếu phải dùng song ID ổn định và difficulty/variation tồn tại.",
+      "keywords": [
+        "level",
+        "songs",
+        "week",
+        "list",
+        "week",
+        "data"
+      ],
+      "symptom": "Tuần hiện thiếu bài hoặc mở sai bài",
+      "check": "Kiểm tra mọi song ID trong level data.",
+      "recommended_action": "Bổ sung danh sách chính xác và tránh duplicate ID.",
+      "confidence": "high",
+      "sources": [
+        "https://funkincrew.github.io/funkin-modding-docs/02-custom-songs-and-custom-levels/02-02-adding-the-custom-song.html"
+      ]
+    },
+    {
+      "id": "song-filename-case",
+      "area": "Song metadata & Level",
+      "rule": "Tên tệp có phân biệt hoa thường trên một số hệ thống triển khai; không dựa vào Windows case-insensitive.",
+      "keywords": [
+        "filename",
+        "casing",
+        "case",
+        "sensitive",
+        "assets"
+      ],
+      "symptom": "Mod chạy trên máy tính nhưng lỗi trên Android/Linux",
+      "check": "Đối chiếu mọi tham chiếu với entry path bằng exact case.",
+      "recommended_action": "Giữ casing nhất quán trong JSON và file names.",
+      "confidence": "high",
+      "sources": [
+        "https://funkincrew.github.io/funkin-modding-docs/02-custom-songs-and-custom-levels/02-02-adding-the-custom-song.html"
+      ]
+    },
+    {
+      "id": "song-audio-instrument-id",
+      "area": "Song metadata & Level",
+      "rule": "Nếu metadata khai báo instrumental ID tùy chỉnh, file phải dùng tên tương ứng; mặc định trống có thể dùng Inst.ogg theo spec.",
+      "keywords": [
+        "instrumental",
+        "id",
+        "Inst.ogg"
+      ],
+      "symptom": "Không phát nhạc nền",
+      "check": "Đọc playData.characters.instrumental và audio filenames.",
+      "recommended_action": "Đặt file/tên ID nhất quán, không đổi sang mặc định khi metadata có ID cụ thể.",
+      "confidence": "high",
+      "sources": [
+        "https://github.com/FunkinCrew/Funkin/blob/main/docs/FNFC-SPEC.md"
+      ]
+    },
+    {
+      "id": "song-voice-id-character",
+      "area": "Song metadata & Level",
+      "rule": "Voice stem suffix và character IDs cần được kiểm tra độc lập; đổi nhân vật không tự đồng nghĩa đổi file voice.",
+      "keywords": [
+        "voice",
+        "stem",
+        "suffix",
+        "character",
+        "id"
+      ],
+      "symptom": "Nhân vật hát bằng giọng khác hoặc im lặng",
+      "check": "So sánh character mapping, alt voice suffix và tệp thật.",
+      "recommended_action": "Chỉ đổi suffix theo mapping có căn cứ, giữ stem còn lại.",
+      "confidence": "high",
+      "sources": [
+        "https://github.com/FunkinCrew/Funkin/blob/main/docs/FNFC-SPEC.md"
+      ]
+    },
+    {
+      "id": "song-case-normalization",
+      "area": "Song metadata & Level",
+      "rule": "Tên song hiển thị có thể có dấu cách/hoa thường trong khi internal song ID thường dùng định danh ổn định.",
+      "keywords": [
+        "display",
+        "name",
+        "id",
+        "normalization"
+      ],
+      "symptom": "Đường dẫn phát sinh ký tự sai",
+      "check": "Tách songName khỏi songId và kiểm tra an toàn path.",
+      "recommended_action": "Không dùng trực tiếp display name làm path.",
+      "confidence": "high",
+      "sources": [
+        "https://github.com/FunkinCrew/Funkin/blob/main/docs/FNFC-SPEC.md"
+      ]
+    },
+    {
+      "id": "song-merge-collision",
+      "area": "Song metadata & Level",
+      "rule": "Nếu nhiều mod cung cấp cùng song ID, chuyển đổi phải liệt kê collision và nguồn ưu tiên rõ ràng.",
+      "keywords": [
+        "duplicate",
+        "song",
+        "id",
+        "mod",
+        "merge"
+      ],
+      "symptom": "Song bị mod khác ghi đè",
+      "check": "Quét cùng ID trên toàn archive trước khi output.",
+      "recommended_action": "Tách ID hoặc tạo merge patch; không tự chọn theo order ZIP.",
+      "confidence": "high",
+      "sources": [
+        "https://funkincrew.github.io/funkin-modding-docs/02-custom-songs-and-custom-levels/02-05-adding-variations-to-existing-songs.html"
+      ]
+    },
+    {
+      "id": "song-localization",
+      "area": "Song metadata & Level",
+      "rule": "Metadata có thể chứa Unicode; đảm bảo UTF-8 và không thay dấu bằng slug nội bộ.",
+      "keywords": [
+        "UTF-8",
+        "Unicode",
+        "metadata"
+      ],
+      "symptom": "Tên bài tiếng Việt bị lỗi font/encoding",
+      "check": "Parse JSON UTF-8 và round-trip string.",
+      "recommended_action": "Giữ Unicode trong display field; slug chỉ dùng cho ID/path.",
+      "confidence": "high",
+      "sources": [
+        "https://github.com/FunkinCrew/Funkin/blob/main/docs/FNFC-SPEC.md"
+      ]
+    },
+    {
+      "id": "song-fnfc-import",
+      "area": "Song metadata & Level",
+      "rule": "FNFC là ZIP chứa manifest, metadata, chart và audio; cần kiểm tra cấu trúc thật thay vì chỉ đổi phần mở rộng.",
+      "keywords": [
+        "FNFC",
+        "zip",
+        "manifest",
+        "contents"
+      ],
+      "symptom": "FNFC không được nhận diện như ZIP",
+      "check": "Thử đọc central directory và liệt kê entry names.",
+      "recommended_action": "Giải nén theo archive APIs an toàn; xác nhận song package structure.",
+      "confidence": "high",
+      "sources": [
+        "https://funkincrew.github.io/funkin-modding-docs/02-custom-songs-and-custom-levels/02-01-creating-a-chart.html"
+      ]
+    }
+  ]
+}

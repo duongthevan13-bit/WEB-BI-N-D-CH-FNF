@@ -1,0 +1,409 @@
+{
+  "schema": "fnf-ai-knowledge-pack/1.1",
+  "id": "script-event-migration",
+  "name": "Lua, HScript & Events",
+  "version": "6.0.0",
+  "target": "FNF V-Slice 0.8.8",
+  "scope": "Curated FNF conversion knowledge. Version-sensitive fields are marked and must be checked against the exact V-Slice 0.8.8 build.",
+  "rules": [
+    {
+      "id": "lua-stage-script-location",
+      "area": "Psych Scripts & V-Slice Events",
+      "rule": "Psych Lua stage scripts thường được nhận diện theo stage script path; đọc path/name để phân loại nhưng không chạy script.",
+      "keywords": [
+        "stages",
+        "lua",
+        "stage",
+        "script"
+      ],
+      "symptom": "Stage có object do Lua sinh nhưng converter bỏ sót",
+      "check": "Tìm stages/*.lua và đọc references tĩnh.",
+      "recommended_action": "Tách asset tĩnh khỏi hành vi động, ghi rõ phần cần viết HScript.",
+      "confidence": "high",
+      "sources": [
+        "https://github.com/ShadowMario/FNF-PsychEngine/wiki/Lua-Script-API"
+      ]
+    },
+    {
+      "id": "lua-custom-event-location",
+      "area": "Psych Scripts & V-Slice Events",
+      "rule": "Psych custom event scripts thường nằm trong custom_events; tên chart event có thể gọi script cùng tên.",
+      "keywords": [
+        "custom_events",
+        "lua",
+        "event",
+        "script"
+      ],
+      "symptom": "Event trong chart không có mapping",
+      "check": "Đối chiếu event name với file trong custom_events.",
+      "recommended_action": "Đọc nội dung tĩnh, tạo event behavior spec rồi implement target script.",
+      "confidence": "high",
+      "sources": [
+        "https://github.com/ShadowMario/FNF-PsychEngine/wiki/Lua-Script-API"
+      ]
+    },
+    {
+      "id": "lua-custom-note-location",
+      "area": "Psych Scripts & V-Slice Events",
+      "rule": "Psych custom note type scripts thường nằm trong custom_notetypes; note type metadata phải khớp tên.",
+      "keywords": [
+        "custom_notetypes",
+        "lua",
+        "note",
+        "type"
+      ],
+      "symptom": "Custom note thành note thường",
+      "check": "Đối chiếu note type trong chart với script file.",
+      "recommended_action": "Thiết kế logic gameplay riêng; không chỉ đổi note label.",
+      "confidence": "high",
+      "sources": [
+        "https://github.com/ShadowMario/FNF-PsychEngine/wiki/Lua-Script-API"
+      ]
+    },
+    {
+      "id": "lua-song-script-location",
+      "area": "Psych Scripts & V-Slice Events",
+      "rule": "Song-specific Psych script thường ở thư mục chart/song; không đánh đồng với global script.",
+      "keywords": [
+        "song",
+        "script",
+        "data",
+        "song",
+        "script.lua"
+      ],
+      "symptom": "Một script bị áp cho mọi bài hoặc không chạy",
+      "check": "Kiểm tra path và song ID của file.",
+      "recommended_action": "Gắn phạm vi script đúng level khi viết lại.",
+      "confidence": "high",
+      "sources": [
+        "https://github.com/ShadowMario/FNF-PsychEngine/wiki/Lua-Script-API"
+      ]
+    },
+    {
+      "id": "lua-global-script-location",
+      "area": "Psych Scripts & V-Slice Events",
+      "rule": "Global Psych scripts thường có scope toàn mod; nếu chuyển nhầm thành song script, hành vi sẽ biến mất ở các bài khác.",
+      "keywords": [
+        "global",
+        "scripts",
+        "lua"
+      ],
+      "symptom": "Các bài sau không nhận hiệu ứng chung",
+      "check": "Kiểm tra scripts/ hoặc global path.",
+      "recommended_action": "Tái tạo scope toàn mod bằng cơ chế mod script tương ứng đã xác nhận.",
+      "confidence": "high",
+      "sources": [
+        "https://github.com/ShadowMario/FNF-PsychEngine/wiki/Lua-Script-API"
+      ]
+    },
+    {
+      "id": "lua-callback-recognition",
+      "area": "Psych Scripts & V-Slice Events",
+      "rule": "onCreate/onCreatePost/onUpdate/onBeatHit/onStepHit là callback patterns phổ biến; target HScript callback API không chắc giống tên/tham số.",
+      "keywords": [
+        "onCreate",
+        "onUpdate",
+        "onBeatHit",
+        "onStepHit"
+      ],
+      "symptom": "Script target không gọi callback",
+      "check": "Phân tích function declarations và đọc docs target.",
+      "recommended_action": "Tạo callback mapping theo API version cụ thể; không đổi tên hàng loạt.",
+      "confidence": "high",
+      "sources": [
+        "https://github.com/ShadowMario/FNF-PsychEngine/wiki/Lua-Script-API",
+        "https://funkincrew.github.io/funkin-modding-docs/20-using-hscript/20-00-using-hscript.html"
+      ]
+    },
+    {
+      "id": "lua-sprite-static-extraction",
+      "area": "Psych Scripts & V-Slice Events",
+      "rule": "makeLuaSprite/addLuaSprite có thể mô tả asset tĩnh, vị trí và layer; chỉ trích xuất thành prop khi không phụ thuộc runtime.",
+      "keywords": [
+        "makeLuaSprite",
+        "addLuaSprite",
+        "stage",
+        "prop"
+      ],
+      "symptom": "Nền không được chuyển",
+      "check": "Kiểm tra object có thay đổi theo beat/event/state không.",
+      "recommended_action": "Trích static asset/position/scroll/scale; phần tween giữ lại thành script task.",
+      "confidence": "high",
+      "sources": [
+        "https://github.com/ShadowMario/FNF-PsychEngine/wiki/Lua-Script-API",
+        "https://funkincrew.github.io/funkin-modding-docs/04-custom-stages/04-01-creating-a-stage.html"
+      ]
+    },
+    {
+      "id": "lua-tween-migration",
+      "area": "Psych Scripts & V-Slice Events",
+      "rule": "doTweenX/Y/Alpha/Angle/Zoom cần chuyển thành tween target tương ứng với duration/ease/callback; không thể chỉ ghi giá trị đích vào JSON stage.",
+      "keywords": [
+        "doTweenX",
+        "doTweenAlpha",
+        "tween",
+        "duration",
+        "ease"
+      ],
+      "symptom": "Animation biến mất hoặc chạy tức thời",
+      "check": "Đọc property, duration, easing, tag, callback và start time.",
+      "recommended_action": "Tạo scripted behavior tương đương; kiểm tra thời gian và cancellation semantics.",
+      "confidence": "high",
+      "sources": [
+        "https://github.com/ShadowMario/FNF-PsychEngine/wiki/Lua-Script-API",
+        "https://funkincrew.github.io/funkin-modding-docs/20-using-hscript/20-00-using-hscript.html"
+      ]
+    },
+    {
+      "id": "lua-timer-migration",
+      "area": "Psych Scripts & V-Slice Events",
+      "rule": "runTimer có delay, loops và callback; chuyển thành timer target cần bảo toàn số lần lặp và xử lý hủy.",
+      "keywords": [
+        "runTimer",
+        "loops",
+        "timer",
+        "callback"
+      ],
+      "symptom": "Cutscene/event chạy sai nhịp",
+      "check": "Đọc delay, loops, tag và callback.",
+      "recommended_action": "Viết lại thành timer có state; test một lần, nhiều lần và hủy giữa chừng.",
+      "confidence": "high",
+      "sources": [
+        "https://github.com/ShadowMario/FNF-PsychEngine/wiki/Lua-Script-API",
+        "https://funkincrew.github.io/funkin-modding-docs/20-using-hscript/20-00-using-hscript.html"
+      ]
+    },
+    {
+      "id": "lua-property-reflection",
+      "area": "Psych Scripts & V-Slice Events",
+      "rule": "getProperty/setProperty truy cập field động của engine Psych; target object tree có thể khác tên hoặc quyền truy cập.",
+      "keywords": [
+        "getProperty",
+        "setProperty",
+        "field",
+        "access"
+      ],
+      "symptom": "Script lỗi ở runtime dù syntax hợp lệ",
+      "check": "Liệt kê property paths literal và kiểm tra target classes.",
+      "recommended_action": "Dùng object/API target được xác nhận, tránh chuyển field path máy móc.",
+      "confidence": "high",
+      "sources": [
+        "https://github.com/ShadowMario/FNF-PsychEngine/wiki/Lua-Script-API",
+        "https://funkincrew.github.io/funkin-modding-docs/20-using-hscript/20-00-using-hscript.html"
+      ]
+    },
+    {
+      "id": "lua-health-score-gameplay",
+      "area": "Psych Scripts & V-Slice Events",
+      "rule": "Lệnh chỉnh health, score, miss, rating hoặc damage thay đổi gameplay; phải xác định logic chính xác và test không chỉ nhìn hình.",
+      "keywords": [
+        "health",
+        "score",
+        "miss",
+        "rating",
+        "damage"
+      ],
+      "symptom": "Cơ chế máu/điểm mod sai",
+      "check": "Tìm setter/callback liên quan health/score và điều kiện note.",
+      "recommended_action": "Viết spec hành vi kèm boundary values; implement gameplay riêng hoặc đánh dấu unsupported.",
+      "confidence": "high",
+      "sources": [
+        "https://github.com/ShadowMario/FNF-PsychEngine/wiki/Lua-Script-API"
+      ]
+    },
+    {
+      "id": "lua-video-cutscene",
+      "area": "Psych Scripts & V-Slice Events",
+      "rule": "Video/cutscene thường cần asset codec, playback API và callback kết thúc; copy file video không tự tạo playback.",
+      "keywords": [
+        "startVideo",
+        "video",
+        "cutscene",
+        "playback"
+      ],
+      "symptom": "Video đen hoặc game đứng",
+      "check": "Kiểm tra file format, path, playback trigger và onComplete.",
+      "recommended_action": "Tái tạo cơ chế video target đã xác nhận; nếu không, chuyển thành unsupported/manual.",
+      "confidence": "high",
+      "sources": [
+        "https://funkincrew.github.io/funkin-modding-docs/20-using-hscript/20-00-using-hscript.html"
+      ]
+    },
+    {
+      "id": "lua-shader-filter",
+      "area": "Psych Scripts & V-Slice Events",
+      "rule": "Shader effect phụ thuộc pipeline, uniforms và renderer; hình ảnh tĩnh không đủ để chuyển hiệu ứng.",
+      "keywords": [
+        "shader",
+        "setShader",
+        "filter",
+        "GLSL"
+      ],
+      "symptom": "Mất hiệu ứng hoặc crash GPU",
+      "check": "Tìm shader source, uniforms, texture inputs và render target.",
+      "recommended_action": "Đánh giá shader target/device; không nhúng script shader không tương thích.",
+      "confidence": "high",
+      "sources": [
+        "https://funkincrew.github.io/funkin-modding-docs/20-using-hscript/20-00-using-hscript.html"
+      ]
+    },
+    {
+      "id": "lua-modchart",
+      "area": "Psych Scripts & V-Slice Events",
+      "rule": "Modchart tác động camera, note positions, receptors hoặc timing theo runtime; chart JSON đơn thuần thường không tái tạo đầy đủ.",
+      "keywords": [
+        "modchart",
+        "note",
+        "movement",
+        "receptors"
+      ],
+      "symptom": "Bài mất hiệu ứng note/camera",
+      "check": "Tìm callbacks update/step/beat và property writes.",
+      "recommended_action": "Yêu cầu rewrite gameplay script và playtest; không báo chuyển hoàn tất.",
+      "confidence": "high",
+      "sources": [
+        "https://github.com/ShadowMario/FNF-PsychEngine/wiki/Lua-Script-API",
+        "https://funkincrew.github.io/funkin-modding-docs/20-using-hscript/20-00-using-hscript.html"
+      ]
+    },
+    {
+      "id": "lua-unsafe-filesystem",
+      "area": "Psych Scripts & V-Slice Events",
+      "rule": "io/os/process/dofile/loadfile/package hoặc network calls cần được coi là hành vi rủi ro; tuyệt đối không thực thi script để chuyển đổi.",
+      "keywords": [
+        "io",
+        "os",
+        "dofile",
+        "loadfile",
+        "process",
+        "network",
+        "lua"
+      ],
+      "symptom": "Script gọi API nguy hiểm",
+      "check": "Quét AST/text patterns và ghi file/line/context.",
+      "recommended_action": "Chỉ lưu bản gốc như tệp dữ liệu nếu policy cho phép; không chạy trong trình duyệt/engine converter.",
+      "confidence": "high",
+      "sources": [
+        "https://github.com/ShadowMario/FNF-PsychEngine/wiki/Lua-Script-API"
+      ]
+    },
+    {
+      "id": "hscript-extension",
+      "area": "Psych Scripts & V-Slice Events",
+      "rule": "Tài liệu chính thức mô tả HScript mod files `.hxc`; custom behavior target cần đi theo script lifecycle và API của game.",
+      "keywords": [
+        "HScript",
+        "hxc",
+        "extension",
+        "mod",
+        "scripts"
+      ],
+      "symptom": "Tạo script nhưng target không nạp",
+      "check": "Kiểm tra extension, class registration và thư mục.",
+      "recommended_action": "Dùng mẫu từ docs đúng version; kiểm thử trong runtime 0.8.8.",
+      "confidence": "high",
+      "sources": [
+        "https://funkincrew.github.io/funkin-modding-docs/20-using-hscript/20-00-using-hscript.html",
+        "https://funkincrew.github.io/funkin-modding-docs/20-using-hscript/20-01-what-is-hscript.html"
+      ]
+    },
+    {
+      "id": "hscript-duplicate-class",
+      "area": "Psych Scripts & V-Slice Events",
+      "rule": "Scripted class name collision có thể khiến một class bị suppress; tên class phải duy nhất giữa mod load order.",
+      "keywords": [
+        "HScript",
+        "duplicate",
+        "class",
+        "name",
+        "collision"
+      ],
+      "symptom": "Script không chạy dù file tồn tại",
+      "check": "Quét class declarations và đối chiếu mod names.",
+      "recommended_action": "Tạo prefix namespace ổn định cho class của mod.",
+      "confidence": "curated",
+      "sources": [
+        "https://funkincrew.github.io/funkin-modding-docs/20-using-hscript/20-01-what-is-hscript.html"
+      ]
+    },
+    {
+      "id": "script-syntax-vs-runtime",
+      "area": "Psych Scripts & V-Slice Events",
+      "rule": "Script parse thành công không chứng minh API tồn tại; static syntax check không tương đương compile/gameplay test.",
+      "keywords": [
+        "script",
+        "syntax",
+        "runtime",
+        "api",
+        "mismatch"
+      ],
+      "symptom": "Chuyển script qua parser nhưng game crash",
+      "check": "Tách parser check, type/API check và runtime test.",
+      "recommended_action": "Báo trạng thái từng cấp, không gộp thành “script đã chuyển”.",
+      "confidence": "high",
+      "sources": [
+        "https://funkincrew.github.io/funkin-modding-docs/20-using-hscript/20-00-using-hscript.html"
+      ]
+    },
+    {
+      "id": "script-output-loss-ledger",
+      "area": "Psych Scripts & V-Slice Events",
+      "rule": "Mỗi script function không có mapping phải được ghi thành item riêng: path, callback, API, behavior và test cần làm.",
+      "keywords": [
+        "script",
+        "loss",
+        "ledger",
+        "unsupported",
+        "API"
+      ],
+      "symptom": "Mod chạy nhưng thiếu một số mechanics",
+      "check": "So sánh danh sách functions/references source và migration output.",
+      "recommended_action": "Xuất checklist manual action cho từng nhóm hành vi.",
+      "confidence": "high",
+      "sources": [
+        "https://github.com/ShadowMario/FNF-PsychEngine/wiki/Lua-Script-API",
+        "https://funkincrew.github.io/funkin-modding-docs/20-using-hscript/20-00-using-hscript.html"
+      ]
+    },
+    {
+      "id": "script-no-execution",
+      "area": "Psych Scripts & V-Slice Events",
+      "rule": "Không dùng eval, VM hoặc interpreter để chạy mã lấy từ ZIP; static scan chỉ đọc văn bản và AST an toàn.",
+      "keywords": [
+        "script",
+        "execution",
+        "eval",
+        "vm",
+        "security"
+      ],
+      "symptom": "ZIP chứa script lạ",
+      "check": "Kiểm tra mọi pipeline chỉ parse text và không gọi eval/exec.",
+      "recommended_action": "Giữ script ở dạng không thực thi; dùng sandbox không có quyền hoặc test bằng source review riêng.",
+      "confidence": "high",
+      "sources": [
+        "https://github.com/ShadowMario/FNF-PsychEngine/wiki/Lua-Script-API",
+        "https://funkincrew.github.io/funkin-modding-docs/20-using-hscript/20-00-using-hscript.html"
+      ]
+    },
+    {
+      "id": "script-version-pin",
+      "area": "Psych Scripts & V-Slice Events",
+      "rule": "Psych Engine API thay đổi theo phiên bản và bản wiki công khai đã lưu trữ; cần ghi source build thay vì coi mọi API là phổ quát.",
+      "keywords": [
+        "Psych",
+        "Engine",
+        "version",
+        "Lua",
+        "API",
+        "archive"
+      ],
+      "symptom": "Mapping API sai build",
+      "check": "Xác định engine version từ metadata/build strings nếu có.",
+      "recommended_action": "Gắn compatibility status với version; thiếu bằng chứng thì hạ confidence.",
+      "confidence": "high",
+      "sources": [
+        "https://github.com/ShadowMario/FNF-PsychEngine/wiki/Lua-Script-API"
+      ]
+    }
+  ]
+}

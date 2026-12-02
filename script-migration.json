@@ -1,0 +1,49 @@
+{
+  "schema": "fnf-ai-knowledge-pack/1.0",
+  "id": "script-migration",
+  "name": "Chuyển script Lua → V-Slice",
+  "version": "6.0.0",
+  "target": "FNF V-Slice 0.8.8",
+  "rules": [
+    {
+      "id": "script-visual-stage",
+      "area": "Lua → V-Slice",
+      "rule": "Phần tĩnh đã chuyển thành props trong stage JSON; kiểm tra animation và thứ tự lớp (zIndex)."
+    },
+    {
+      "id": "script-tween",
+      "area": "Lua → V-Slice",
+      "rule": "Dùng FlxTween trong script V-Slice (HScript .hxc); viết lại thủ công từng tween."
+    },
+    {
+      "id": "script-callbacks",
+      "area": "Lua → V-Slice",
+      "rule": "Scripted class V-Slice có callback tương tự (onCreate/onUpdate/onBeatHit/onStepHit); tên và tham số có thể khác, xác nhận trong tài liệu Scripting."
+    },
+    {
+      "id": "script-engine-api",
+      "area": "Lua → V-Slice",
+      "rule": "triggerEvent → scripted song event; runTimer → FlxTimer; setProperty/getProperty → truy cập trực tiếp trường đối tượng."
+    },
+    {
+      "id": "script-ui-media",
+      "area": "Lua → V-Slice",
+      "rule": "playSound → FlxG.sound.play; startVideo cần cách triển khai video riêng; chép kèm tài nguyên."
+    },
+    {
+      "id": "script-unsafe-runtime",
+      "area": "Lua → V-Slice",
+      "rule": "Không chuyển và không thực thi; loại bỏ hoặc thiết kế lại an toàn."
+    },
+    {
+      "id": "script-difficulty",
+      "area": "Lua → V-Slice",
+      "rule": "Độ khó script: dễ (chủ yếu tĩnh/ít lệnh), trung bình (1–2 nhóm API cần viết lại), khó (nhiều nhóm hoặc >300 dòng), bị chặn (io/os/require/dofile). Là ước lượng tĩnh, không phải bản dịch tự động."
+    },
+    {
+      "id": "script-kinds",
+      "area": "Lua → V-Slice",
+      "rule": "Phân loại theo đường dẫn: stages/ (script stage), custom_events/, custom_notetypes/, characters/, scripts/ (toàn cục), data|songs/ (script bài hát)."
+    }
+  ]
+}

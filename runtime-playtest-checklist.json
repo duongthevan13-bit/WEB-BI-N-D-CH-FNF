@@ -1,0 +1,359 @@
+{
+  "schema": "fnf-ai-knowledge-pack/1.1",
+  "id": "runtime-playtest-checklist",
+  "name": "Kiểm thử runtime & Android",
+  "version": "6.0.0",
+  "target": "FNF V-Slice 0.8.8",
+  "scope": "Curated FNF conversion knowledge. Version-sensitive fields are marked and must be checked against the exact V-Slice 0.8.8 build.",
+  "rules": [
+    {
+      "id": "qa-json-parse",
+      "area": "Runtime Validation & QA",
+      "rule": "Mọi JSON output phải parse được sau serialize; check UTF-8, trailing commas, duplicated keys và numeric finite.",
+      "keywords": [
+        "JSON",
+        "parse",
+        "output",
+        "valid"
+      ],
+      "symptom": "Game báo lỗi JSON",
+      "check": "Parse từng JSON output độc lập và báo file path.",
+      "recommended_action": "Fail build khi JSON invalid; không chỉ kiểm tra archive được zip.",
+      "confidence": "curated",
+      "sources": [
+        "https://github.com/FunkinCrew/Funkin/blob/main/docs/FNFC-SPEC.md"
+      ]
+    },
+    {
+      "id": "qa-audio-playback",
+      "area": "Runtime Validation & QA",
+      "rule": "Test playback từng bài, từng variation và voice stem trên đúng FNF V-Slice 0.8.8; duration check không thay cho nghe thực.",
+      "keywords": [
+        "audio",
+        "playback",
+        "V-Slice",
+        "Android",
+        "test"
+      ],
+      "symptom": "Bài xuất hiện nhưng không nghe tiếng",
+      "check": "Mở từng track trong gameplay và kiểm tra sync.",
+      "recommended_action": "Ghi pass/fail riêng cho instrumental và mỗi vocal stem.",
+      "confidence": "curated",
+      "sources": [
+        "https://funkincrew.github.io/funkin-modding-docs/02-custom-songs-and-custom-levels/02-01-creating-a-chart.html"
+      ]
+    },
+    {
+      "id": "qa-menu-registration",
+      "area": "Runtime Validation & QA",
+      "rule": "Test song menu: Freeplay search, difficulty list, story level/week, variation picker nếu có.",
+      "keywords": [
+        "Freeplay",
+        "menu",
+        "missing",
+        "song"
+      ],
+      "symptom": "Bài chuyển xong nhưng không hiện",
+      "check": "Mở menu Freeplay và Story trên target build.",
+      "recommended_action": "Sửa song metadata/level registration; không sửa chart trước nếu lỗi nằm ở registry.",
+      "confidence": "curated",
+      "sources": [
+        "https://funkincrew.github.io/funkin-modding-docs/02-custom-songs-and-custom-levels/02-02-adding-the-custom-song.html"
+      ]
+    },
+    {
+      "id": "qa-character-each-animation",
+      "area": "Runtime Validation & QA",
+      "rule": "Test idle, sing directions, miss, hey/cheer, death và alternate animations; chỉ test idle là chưa đủ.",
+      "keywords": [
+        "character",
+        "animation",
+        "runtime",
+        "test"
+      ],
+      "symptom": "Một hướng hát hoặc death animation mất",
+      "check": "Chạy chart có từng direction và trigger animation.",
+      "recommended_action": "Ghi lỗi theo animation name và atlas frame.",
+      "confidence": "curated",
+      "sources": [
+        "https://funkincrew.github.io/funkin-modding-docs/03-custom-characters/03-02-using-a-character-in-a-song.html"
+      ]
+    },
+    {
+      "id": "qa-character-health-icon",
+      "area": "Runtime Validation & QA",
+      "rule": "Kiểm tra HUD icon cho cả BF/opponent và trạng thái bop; icon riêng có thể thiếu dù character sprite đúng.",
+      "keywords": [
+        "health",
+        "icon",
+        "HUD"
+      ],
+      "symptom": "Icon thanh máu biến mất",
+      "check": "Kiểm tra assets, id, offsets và scale trong HUD.",
+      "recommended_action": "Bổ sung icon mapping đúng format và test HUD.",
+      "confidence": "curated",
+      "sources": [
+        "https://funkincrew.github.io/funkin-modding-docs/03-custom-characters/03-02-using-a-character-in-a-song.html"
+      ]
+    },
+    {
+      "id": "qa-stage-z-order",
+      "area": "Runtime Validation & QA",
+      "rule": "Test stage với camera di chuyển để xác nhận zIndex, scroll, transparency và props nằm đúng trước/sau nhân vật.",
+      "keywords": [
+        "stage",
+        "zIndex",
+        "scroll",
+        "camera",
+        "playtest"
+      ],
+      "symptom": "Props che nhân vật hoặc nền trôi",
+      "check": "Chạy đoạn camera follow và đổi hướng.",
+      "recommended_action": "Chỉnh từng prop layer và scroll; không đổi anchor character để chữa lỗi layer.",
+      "confidence": "curated",
+      "sources": [
+        "https://funkincrew.github.io/funkin-modding-docs/04-custom-stages/04-01-creating-a-stage.html"
+      ]
+    },
+    {
+      "id": "qa-stage-character-anchor",
+      "area": "Runtime Validation & QA",
+      "rule": "Đo chân BF/Dad/GF so với mặt sàn trong runtime; screenshot preview tĩnh không là chuẩn cuối.",
+      "keywords": [
+        "feet",
+        "anchor",
+        "floor",
+        "runtime",
+        "screenshot"
+      ],
+      "symptom": "Nhân vật lơ lửng hoặc chìm sàn",
+      "check": "Chụp frame idle và so anchor/foot baseline.",
+      "recommended_action": "Hiệu chỉnh per character/stage bằng geometry thực và giữ báo cáo calibration.",
+      "confidence": "curated",
+      "sources": [
+        "https://funkincrew.github.io/funkin-modding-docs/04-custom-stages/04-01-creating-a-stage.html"
+      ]
+    },
+    {
+      "id": "qa-camera-focus",
+      "area": "Runtime Validation & QA",
+      "rule": "Khi camera chuyển focus BF/opponent/GF, kiểm tra cameraOffsets độc lập với character placement.",
+      "keywords": [
+        "camera",
+        "focus",
+        "offsets"
+      ],
+      "symptom": "Camera nhìn sai người/sai vị trí",
+      "check": "Trigger focus từng role và so với scene.",
+      "recommended_action": "Chỉ sửa cameraOffsets, không sửa stage feet position khi sprite đã đúng.",
+      "confidence": "curated",
+      "sources": [
+        "https://funkincrew.github.io/funkin-modding-docs/04-custom-stages/04-01-creating-a-stage.html"
+      ]
+    },
+    {
+      "id": "qa-long-note",
+      "area": "Runtime Validation & QA",
+      "rule": "Test note dài ngắn, hold release, missed hold, lane change và chart ở scroll speed khác nhau để phát hiện freeze/disappear.",
+      "keywords": [
+        "long",
+        "notes",
+        "hold",
+        "note",
+        "runtime"
+      ],
+      "symptom": "Nốt dài đứng hình hoặc biến mất",
+      "check": "Tạo test nhỏ có hold ngắn/dài, chart nhiều BPM và speed.",
+      "recommended_action": "So sánh head/tail và scoring window với source.",
+      "confidence": "curated",
+      "sources": [
+        "https://funkincrew.github.io/funkin-modding-docs/02-custom-songs-and-custom-levels/02-01-creating-a-chart.html"
+      ]
+    },
+    {
+      "id": "qa-event-timeline",
+      "area": "Runtime Validation & QA",
+      "rule": "Chạy event ở đầu/giữa/cuối bài, event trùng timestamp và event cần tween; kiểm tra thời gian chuyển đổi.",
+      "keywords": [
+        "event",
+        "timeline",
+        "tween",
+        "bpm"
+      ],
+      "symptom": "Camera/animation event sai nhịp",
+      "check": "Đối chiếu timeline nguồn và target từng event.",
+      "recommended_action": "Ghi event status mapped/approx/manual/unsupported và test lại.",
+      "confidence": "curated",
+      "sources": [
+        "https://funkincrew.github.io/funkin-modding-docs/02-custom-songs-and-custom-levels/02-01-creating-a-chart.html"
+      ]
+    },
+    {
+      "id": "qa-script-mechanics",
+      "area": "Runtime Validation & QA",
+      "rule": "Nếu mod có Lua/HScript gameplay, test từng mechanic trong game; không đánh pass chỉ vì report phân loại script.",
+      "keywords": [
+        "script",
+        "gameplay",
+        "mechanic",
+        "test"
+      ],
+      "symptom": "Hiệu ứng hoặc cơ chế không hoạt động",
+      "check": "Dùng behavior spec và test cases cho mỗi callback/event.",
+      "recommended_action": "Gắn trạng thái “manual required” đến khi thực sự test.",
+      "confidence": "curated",
+      "sources": [
+        "https://github.com/ShadowMario/FNF-PsychEngine/wiki/Lua-Script-API",
+        "https://funkincrew.github.io/funkin-modding-docs/20-using-hscript/20-00-using-hscript.html"
+      ]
+    },
+    {
+      "id": "qa-android-performance",
+      "area": "Runtime Validation & QA",
+      "rule": "Test trên máy Android mục tiêu với FPS, RAM, texture memory, video và tải asset; không suy từ desktop browser.",
+      "keywords": [
+        "Android",
+        "Mali",
+        "FPS",
+        "memory",
+        "performance"
+      ],
+      "symptom": "FPS giảm hoặc crash trên điện thoại",
+      "check": "Đo cảnh nặng và khi load/unload stage.",
+      "recommended_action": "Giảm texture/duplicate assets chỉ khi ảnh hưởng hình không đổi.",
+      "confidence": "curated",
+      "sources": [
+        "https://funkincrew.github.io/funkin-modding-docs/04-custom-stages/04-01-creating-a-stage.html"
+      ]
+    },
+    {
+      "id": "qa-repeatability",
+      "area": "Runtime Validation & QA",
+      "rule": "Chạy conversion lại sau thay đổi và so sánh file list, metadata, chart counts và hashes.",
+      "keywords": [
+        "repeat",
+        "conversion",
+        "regression"
+      ],
+      "symptom": "Sửa lỗi này làm hỏng lỗi cũ",
+      "check": "Chạy toàn bộ regression test và fixture suite.",
+      "recommended_action": "Ghi baseline manifest và yêu cầu diff có giải thích.",
+      "confidence": "curated",
+      "sources": [
+        "https://github.com/FunkinCrew/Funkin/blob/main/docs/FNFC-SPEC.md"
+      ]
+    },
+    {
+      "id": "qa-target-build-id",
+      "area": "Runtime Validation & QA",
+      "rule": "Báo cáo test phải nêu đúng game build/version; các build cùng 0.8.x có thể có asset/schema khác.",
+      "keywords": [
+        "target",
+        "build",
+        "id",
+        "version"
+      ],
+      "symptom": "Chỉ test nhầm bản game",
+      "check": "Ghi app version/build ID từ About/crash report.",
+      "recommended_action": "Xác nhận bản V-Slice 0.8.8 Android mà user đang cài.",
+      "confidence": "curated",
+      "sources": [
+        "https://github.com/FunkinCrew/Funkin/blob/main/docs/FNFC-SPEC.md"
+      ]
+    },
+    {
+      "id": "qa-clean-install",
+      "area": "Runtime Validation & QA",
+      "rule": "Test cài mod trên game sạch hoặc profile sạch để phát hiện asset cũ/cache làm kết quả giả.",
+      "keywords": [
+        "clean",
+        "install",
+        "cache",
+        "stale",
+        "mod"
+      ],
+      "symptom": "Mod cũ vẫn hiển thị nên tưởng output mới đúng",
+      "check": "Gỡ mod cũ hoặc đổi mod folder ID và xóa cache game theo hướng dẫn.",
+      "recommended_action": "Xác nhận chạy đúng output file hash và cài đặt sạch.",
+      "confidence": "curated",
+      "sources": [
+        "https://funkincrew.github.io/funkin-modding-docs/02-custom-songs-and-custom-levels/02-02-adding-the-custom-song.html"
+      ]
+    },
+    {
+      "id": "qa-save-failure-log",
+      "area": "Runtime Validation & QA",
+      "rule": "Khi crash, lưu crash log, song ID, stage ID, difficulty, event time và device GPU/OS; screenshot đơn lẻ thường không đủ.",
+      "keywords": [
+        "crash",
+        "log",
+        "GPU",
+        "Android",
+        "context"
+      ],
+      "symptom": "Lỗi không tái tạo được",
+      "check": "Ghi môi trường và bước tái hiện cụ thể.",
+      "recommended_action": "Gắn lỗi với file/resource liên quan và test tối thiểu.",
+      "confidence": "curated",
+      "sources": [
+        "https://github.com/FunkinCrew/Funkin/blob/main/docs/FNFC-SPEC.md"
+      ]
+    },
+    {
+      "id": "qa-output-diff",
+      "area": "Runtime Validation & QA",
+      "rule": "So sánh chart notes/events/audio references source-output; chuyển đổi phải thể hiện rõ các trường thay đổi.",
+      "keywords": [
+        "output",
+        "diff",
+        "chart",
+        "notes",
+        "events"
+      ],
+      "symptom": "Không biết chuyển đã mất gì",
+      "check": "Diff structured JSON sau normalize; đếm note/event.",
+      "recommended_action": "Xuất diff summary và mapping/loss ledger.",
+      "confidence": "curated",
+      "sources": [
+        "https://github.com/FunkinCrew/Funkin/blob/main/docs/FNFC-SPEC.md"
+      ]
+    },
+    {
+      "id": "qa-rollback",
+      "area": "Runtime Validation & QA",
+      "rule": "Giữ output trước đó và file nguồn để rollback; không thay thế mod cũ cho tới khi target runtime xác nhận.",
+      "keywords": [
+        "rollback",
+        "backup",
+        "original",
+        "mod"
+      ],
+      "symptom": "Bản mới lỗi không quay lại được",
+      "check": "Lưu ZIP output theo phiên bản.",
+      "recommended_action": "Không ghi đè source hoặc bản đã được người dùng xác nhận.",
+      "confidence": "curated",
+      "sources": [
+        "https://github.com/FunkinCrew/Funkin/blob/main/docs/FNFC-SPEC.md"
+      ]
+    },
+    {
+      "id": "qa-no-runtime-claim",
+      "area": "Runtime Validation & QA",
+      "rule": "Không ghi “tested in game” nếu chỉ chạy Node/unit test hoặc tạo ZIP; mỗi loại kiểm tra phải được ghi đúng tên.",
+      "keywords": [
+        "unit",
+        "test",
+        "vs",
+        "runtime",
+        "test"
+      ],
+      "symptom": "Báo cáo phóng đại kết quả",
+      "check": "Kiểm tra evidence cho runtime pass và build ID.",
+      "recommended_action": "Phân biệt unit, static, browser, archive, target-game runtime tests.",
+      "confidence": "curated",
+      "sources": [
+        "https://github.com/FunkinCrew/Funkin/blob/main/docs/FNFC-SPEC.md"
+      ]
+    }
+  ]
+}
